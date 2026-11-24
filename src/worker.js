@@ -1,0 +1,151 @@
+import { APPS, findAppBySlug } from "./apps.js";
+import { SITE_ORIGIN } from "./layout.js";
+import {
+  renderAppPage,
+  renderDeleteAccountPage,
+  renderHomePage,
+  renderNotFoundPage,
+  renderPrivacyPage,
+} from "./pages.js";
+import { STYLES_CSS } from "./styles_bundle.js";
+
+const ASSETS_BASE =
+  "https://raw.githubusercontent.com/bakingsodastudios-a11y/bakingsodastudios-site/main/assets";
+
+const PUBLIC_ASSETS = {
+  "/assets/logo.png": {
+    url: `${ASSETS_BASE}/logo.png`,
+    contentType: "image/png",
+  },
+  "/assets/gamehub/01_dashboard.webp": {
+    url: `${ASSETS_BASE}/gamehub/01_dashboard.webp`,
+    contentType: "image/webp",
+  },
+  "/assets/gamehub/02_games_grid.webp": {
+    url: `${ASSETS_BASE}/gamehub/02_games_grid.webp`,
+    contentType: "image/webp",
+  },
+  "/assets/gamehub/03_skyward.webp": {
+    url: `${ASSETS_BASE}/gamehub/03_skyward.webp`,
+    contentType: "image/webp",
+  },
+  "/assets/gamehub/04_gummy_pack.webp": {
+    url: `${ASSETS_BASE}/gamehub/04_gummy_pack.webp`,
+    contentType: "image/webp",
+  },
+};
+
+function htmlResponse(html, status = 200, method = "GET") {
+  return new Response(method === "HEAD" ? null : html, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=300",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin",
+    },
+  });
+}
+
+function textResponse(body, contentType, cacheControl = "public, max-age=3600", method = "GET") {
+  return new Response(method === "HEAD" ? null : body, {
+    status: 200,
+    headers: {
+      "Content-Type": contentType,
+      "Cache-Control": cacheControl,
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+
+function renderSitemap() {
+  const urls = [
+    "/",
+    "/privacy",
+    "/delete-account",
+    ...APPS.map((app) => `/apps/${app.slug}`),
+  ];
+  const items = urls
+    .map((path) => `  <url><loc>${SITE_ORIGIN}${path}</loc></url>`)
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</urlset>\n`;
+}
+
+export default {
+  async fetch(request) {
+    const method = request.method.toUpperCase();
+    if (method !== "GET" && method !== "HEAD") {
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: { Allow: "GET, HEAD" },
+      });
+    }
+
+    const url = new URL(request.url);
+    const rawPath = url.pathname;
+    const path = rawPath.length > 1 && rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
+
+    if (path === "/styles.css") {
+      return textResponse(STYLES_CSS, "text/css; charset=utf-8", "public, max-age=3600", method);
+    }
+
+    if (path === "/robots.txt") {
+      return textResponse(
+        `User-agent: *\nAllow: /\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`,
+        "text/plain; charset=utf-8",
+        "public, max-age=3600",
+        method,
+      );
+    }
+
+    if (path === "/sitemap.xml") {
+      return textResponse(renderSitemap(), "application/xml; charset=utf-8", "public, max-age=3600", method);
+    }
+
+    const assetPath = path === "/favicon.png" ? "/assets/logo.png" : path;
+    const assetEntry = Object.prototype.hasOwnProperty.call(PUBLIC_ASSETS, assetPath)
+      ? PUBLIC_ASSETS[assetPath]
+      : null;
+    if (assetEntry) {
+      const upstream = await fetch(assetEntry.url, {
+        cf: { cacheEverything: true, cacheTtl: 86400 },
+      });
+      if (!upstream.ok) {
+        return new Response("Asset unavailable", { status: 502 });
+      }
+      if (method === "HEAD") {
+        await upstream.body?.cancel();
+      }
+      return new Response(method === "HEAD" ? null : upstream.body, {
+        status: 200,
+        headers: {
+          "Content-Type": assetEntry.contentType,
+          "Cache-Control": "public, max-age=86400",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
+
+    if (path === "/") {
+      return htmlResponse(renderHomePage(APPS), 200, method);
+    }
+
+    if (path === "/delete-account") {
+      return htmlResponse(renderDeleteAccountPage(), 200, method);
+    }
+
+    if (path === "/privacy") {
+      return htmlResponse(renderPrivacyPage(), 200, method);
+    }
+
+    if (path.startsWith("/apps/")) {
+      const slug = path.slice("/apps/".length);
+      const app = findAppBySlug(slug);
+      if (app) {
+        return htmlResponse(renderAppPage(app, APPS), 200, method);
+      }
+    }
+
+    return htmlResponse(renderNotFoundPage(APPS), 404, method);
+  },
+};
