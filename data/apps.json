@@ -3,15 +3,15 @@
     "slug": "gamehub",
     "name": "GameHub",
     "category": "Games",
-    "status": "Pre-Launch",
-    "progress": 95,
+    "status": "Live",
+    "progress": 100,
     "version": "1.0.8",
     "platforms": ["Android", "iOS"],
     "featured": true,
     "accent": "#6366F1",
     "accent2": "#F59E0B",
-    "tagline": "20+ classic puzzle, word, card, and arcade games in one clean hub.",
-    "summary": "Daily challenges, global leaderboards, cloud saves, and 21 handcrafted mini-games built into a single fast mobile experience.",
+    "tagline": "33 classic puzzle, word, card, and arcade games in one clean hub.",
+    "summary": "Daily challenges, global leaderboards, cloud saves, and 33 handcrafted mini-games built into a single fast mobile experience.",
     "overview": "GameHub brings together word puzzles, classic board and card games, and bite-sized arcade hits in one cohesive app. Jump straight in as a guest or sign in to sync daily challenge streaks, cloud saves, coin balances, and achievements across Android and iOS.",
     "screenshots": [
       {
@@ -22,7 +22,7 @@
       {
         "src": "/assets/gamehub/02_games_grid.webp",
         "alt": "GameHub full game library showing arcade, card, word, and puzzle titles",
-        "caption": "21 Playable Games Library"
+        "caption": "33 Playable Games Library"
       },
       {
         "src": "/assets/gamehub/03_skyward.webp",
@@ -64,11 +64,11 @@
       }
     ],
     "milestones": [
-      { "label": "21 playable games & overhaul UI complete", "done": true },
+      { "label": "33 playable games & Skyward daily challenge live", "done": true },
       { "label": "Supabase cloud saves, wallets & daily leaderboards", "done": true },
       { "label": "StoreKit 2 & Google Play Billing verification", "done": true },
-      { "label": "Closed testing (Alpha) live & final TestFlight pass", "done": false },
-      { "label": "Public Google Play & App Store launch", "done": false }
+      { "label": "Public launch with real players", "done": true },
+      { "label": "Ongoing daily content & player growth", "done": false }
     ],
     "links": {
       "privacy": "/privacy",
@@ -81,7 +81,7 @@
     "name": "Hatchy",
     "category": "Utilities",
     "status": "Beta Testing",
-    "progress": 90,
+    "progress": 85,
     "version": "1.0.1",
     "platforms": ["Android", "iOS"],
     "featured": false,
@@ -115,7 +115,7 @@
     "name": "CarFlip",
     "category": "Utilities",
     "status": "Closed Testing",
-    "progress": 88,
+    "progress": 85,
     "version": "1.0.9",
     "platforms": ["Android"],
     "featured": false,
@@ -149,7 +149,7 @@
     "name": "ChargeSpec",
     "category": "Utilities",
     "status": "In Testing",
-    "progress": 80,
+    "progress": 70,
     "version": "1.0.0",
     "platforms": ["Android", "iOS"],
     "featured": false,
@@ -180,10 +180,10 @@
   },
   {
     "slug": "adetoolbox",
-    "name": "ADE Toolbox",
+    "name": "Toolbox",
     "category": "Utilities",
     "status": "In Testing",
-    "progress": 75,
+    "progress": 85,
     "version": "1.0.0",
     "platforms": ["Android"],
     "featured": false,
@@ -191,7 +191,7 @@
     "accent2": "#0EA5E9",
     "tagline": "Practical compliance and PDF reporting tools for the electrical trade.",
     "summary": "Streamlined smoke alarm compliance checks, job site checklists, and clean client-ready PDF exports.",
-    "overview": "Built around real Australian electrical trade workflows, ADE Toolbox helps sparkies capture smoke alarm serials, compliance checks, and site photos on the job, generating tidy PDF documentation on the spot.",
+    "overview": "Built around real Australian electrical trade workflows, Toolbox helps sparkies capture smoke alarm serials, compliance checks, and site photos on the job, generating tidy PDF documentation on the spot.",
     "features": [
       {
         "title": "Smoke Alarm Compliance Logs",
@@ -209,7 +209,7 @@
     ],
     "links": {
       "privacy": "/privacy",
-      "support": "mailto:bakingsodastudios@gmail.com?subject=ADE%20Toolbox%20Support"
+      "support": "mailto:bakingsodastudios@gmail.com?subject=Toolbox%20Support"
     }
   },
   {
@@ -250,8 +250,8 @@
     "slug": "managemyproperty",
     "name": "ManageMyProperty",
     "category": "Utilities",
-    "status": "In Development",
-    "progress": 65,
+    "status": "In Testing",
+    "progress": 80,
     "version": "0.1.0",
     "platforms": ["Android"],
     "featured": false,

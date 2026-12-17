@@ -81,7 +81,7 @@ export function renderHomePage(apps) {
             <div class="hero-stats">
               <span><strong>${apps.length}</strong> Active Apps</span>
               <span><strong>${crossPlatformCount}</strong> Android + iOS</span>
-              <span><strong>21</strong> Games in GameHub</span>
+              <span><strong>33</strong> Games in GameHub</span>
             </div>
           </div>
         </div>
@@ -144,10 +144,10 @@ export function renderHomePage(apps) {
             testing into public Google Play and Apple App Store launches.
           </p>
           <ul class="milestone-list">
-            <li><span class="milestone-dot done"></span><span><strong>GameHub (95%):</strong> 21 games complete; finalizing closed testing &amp; store readiness</span></li>
-            <li><span class="milestone-dot done"></span><span><strong>Hatchy (90%):</strong> Beta testing across Android and iOS</span></li>
-            <li><span class="milestone-dot done"></span><span><strong>CarFlip (88%):</strong> Closed testing live on Android</span></li>
-            <li><span class="milestone-dot"></span><span><strong>ChargeSpec, ADE Toolbox, Magical Water Sort &amp; ManageMyProperty:</strong> Ongoing testing &amp; polish</span></li>
+            <li><span class="milestone-dot done"></span><span><strong>GameHub (live):</strong> 33 games, Skyward daily challenge, real players on the leaderboard</span></li>
+            <li><span class="milestone-dot done"></span><span><strong>Hatchy (85%):</strong> Cloud sync built; device testing and store setup remaining</span></li>
+            <li><span class="milestone-dot done"></span><span><strong>CarFlip (85%):</strong> Cloud sync built; device testing and store setup remaining</span></li>
+            <li><span class="milestone-dot"></span><span><strong>Toolbox (85%), ManageMyProperty (80%), ChargeSpec (70%) &amp; Magical Water Sort:</strong> Ongoing testing &amp; polish</span></li>
           </ul>
         </div>
         <div class="info-card">
@@ -188,7 +188,7 @@ export function renderHomePage(apps) {
   return renderLayout({
     title: "Baking Soda Studios — Mobile Games & Practical Apps",
     description:
-      "Independent mobile studio creating GameHub, Hatchy, CarFlip, ChargeSpec, ADE Toolbox, Magical Water Sort, and ManageMyProperty for Android and iOS.",
+      "Independent mobile studio creating GameHub, Hatchy, CarFlip, ChargeSpec, Toolbox, Magical Water Sort, and ManageMyProperty for Android and iOS.",
     canonicalPath: "/",
     activeNav: "apps",
     bodyHtml,
@@ -227,7 +227,7 @@ export function renderAppPage(app, allApps) {
       <section class="section">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Included Games (21 Titles)</h2>
+            <h2 class="section-title">Included Games (33 Titles)</h2>
             <p class="section-sub">All playable right out of the box inside ${escapeHtml(app.name)}.</p>
           </div>
         </div>
