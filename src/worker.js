@@ -1,4 +1,5 @@
 import { APPS, findAppBySlug } from "./apps.js";
+import { renderAuthCallbackPage } from "./auth_callback.js";
 import { SITE_ORIGIN } from "./layout.js";
 import {
   renderAppPage,
@@ -43,6 +44,26 @@ function htmlResponse(html, status = 200, method = "GET") {
       "Cache-Control": "public, max-age=300",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
+    },
+  });
+}
+
+// Auth callbacks carry one-time codes / session tokens in the URL, so this
+// response must never be cached, indexed, or leak the URL via Referer.
+// The page itself is self-contained (no external assets) and does all
+// parameter handling client-side; the Worker never reads the query string.
+function authCallbackResponse(method = "GET") {
+  return new Response(method === "HEAD" ? null : renderAuthCallbackPage(), {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+      "Content-Security-Policy":
+        "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "X-Robots-Tag": "noindex, nofollow",
     },
   });
 }
@@ -132,6 +153,10 @@ export default {
 
     if (path === "/delete-account") {
       return htmlResponse(renderDeleteAccountPage(), 200, method);
+    }
+
+    if (path === "/auth/callback") {
+      return authCallbackResponse(method);
     }
 
     if (path === "/privacy") {
