@@ -407,8 +407,8 @@ export const APPS = [
     }
   },
   {
-    "slug": "neon-kitsune",
-    "name": "Neon Kitsune",
+    "slug": "casino-mates",
+    "name": "Casino Mates",
     "category": "Games",
     "status": "In development",
     "version": null,
@@ -420,7 +420,7 @@ export const APPS = [
     "accent2": "#8B5CF6",
     "tagline": "R 18+ simulated-gambling social casino with non-redeemable play credits.",
     "summary": "Slot machines and poker rooms in the browser, built around play credits only \u2014 no real-money gambling.",
-    "overview": "Neon Kitsune is an adults-only social casino in active development for the web, with themed slot machines and poker rooms using non-redeemable play credits. It is not yet a public release.",
+    "overview": "Casino Mates is an adults-only (18+) social casino in active development, with themed slot machines, poker rooms, bingo and scratchies using non-redeemable play credits. It is not yet a public release.",
     "features": [
       {
         "title": "Play Credits Only",
@@ -443,7 +443,7 @@ export const APPS = [
     ],
     "links": {
       "privacy": "/privacy",
-      "support": "mailto:bakingsodastudios@gmail.com?subject=Neon%20Kitsune%20Support"
+      "support": "mailto:bakingsodastudios@gmail.com?subject=Casino%20Mates%20Support"
     }
   },
   {

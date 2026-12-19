@@ -191,6 +191,13 @@ export default {
       return htmlResponse(renderTermsPage(), 200, method);
     }
 
+    if (path === "/apps/neon-kitsune") {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: "/apps/casino-mates", ...SECURITY_HEADERS },
+      });
+    }
+
     if (path.startsWith("/apps/")) {
       const slug = path.slice("/apps/".length);
       const app = findAppBySlug(slug);

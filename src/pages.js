@@ -132,7 +132,7 @@ export function renderHomePage(apps) {
             <li><span class="milestone-dot done"></span><span><strong>GameHub (live on iOS):</strong> 21 games, Skyward daily challenge, real players on the leaderboard</span></li>
             <li><span class="milestone-dot done"></span><span><strong>Hatchy, CarFlip &amp; ManageMyProperty:</strong> Launching on the App Store &amp; Google Play — offline-first, optional cloud sync subscription</span></li>
 <li><span class="milestone-dot"></span><span><strong>Magical Water Sort:</strong> Android beta testing — testers wanted</span></li>
-            <li><span class="milestone-dot"></span><span><strong>Toolbox, ChargeSpec, Neon Kitsune, Snake, Cortex Circuit &amp; PocketForge:</strong> In development</span></li>
+            <li><span class="milestone-dot"></span><span><strong>Toolbox, ChargeSpec, Casino Mates, Snake, Cortex Circuit &amp; PocketForge:</strong> In development</span></li>
           </ul>
         </div>
         <div class="info-card">
@@ -174,7 +174,7 @@ export function renderHomePage(apps) {
   return renderLayout({
     title: "Baking Soda Studios — Mobile Games & Practical Apps",
     description:
-      "Independent studio creating GameHub, Hatchy, CarFlip, ManageMyProperty, Magical Water Sort, Toolbox, ChargeSpec, Neon Kitsune, Snake, Cortex Circuit and PocketForge.",
+      "Independent studio creating GameHub, Hatchy, CarFlip, ManageMyProperty, Magical Water Sort, Toolbox, ChargeSpec, Casino Mates, Snake, Cortex Circuit and PocketForge.",
     canonicalPath: "/",
     activeNav: "apps",
     bodyHtml,
@@ -320,7 +320,7 @@ export function renderDeleteAccountPage() {
   const mailHref =
     `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Delete My Account")}` +
     `&body=${encodeURIComponent(
-      "Hello Baking Soda Studios,\n\nPlease permanently delete my account and associated personal data.\n\nApp (GameHub / Hatchy / CarFlip / ManageMyProperty): \nRegistered Email Address: \nSign-In Method (Google / Apple / Email): \n",
+      "Hello Baking Soda Studios,\n\nPlease permanently delete my account and associated personal data.\n\nApp (GameHub / Hatchy / CarFlip / ManageMyProperty / Casino Mates): \nRegistered Email Address: \nSign-In Method (Google / Apple / Email): \n",
     )}`;
 
   const bodyHtml = `
@@ -332,7 +332,7 @@ export function renderDeleteAccountPage() {
           <h1>Account &amp; Data Deletion</h1>
           <p class="section-sub">
             Request permanent deletion of your <strong>GameHub</strong>, <strong>Hatchy</strong>,
-            <strong>CarFlip</strong> or <strong>ManageMyProperty</strong> account and personal data managed by
+            <strong>CarFlip</strong>, <strong>ManageMyProperty</strong> or <strong>Casino Mates</strong> account and personal data managed by
             <strong>${STUDIO_NAME}</strong>.
           </p>
         </div>
@@ -396,7 +396,7 @@ export function renderDeleteAccountPage() {
                   <td>Immediate (in-app) or within 7 days (email request)</td>
                 </tr>
                 <tr>
-                  <td>Synced cloud records, photos, documents &amp; media (Hatchy / CarFlip / ManageMyProperty); cloud game saves, streaks, achievements, wallet coins &amp; inventory (GameHub)</td>
+                  <td>Synced cloud records, photos, documents &amp; media (Hatchy / CarFlip / ManageMyProperty); cloud game saves, streaks, achievements, wallet coins &amp; inventory (GameHub); gameplay, play-credit ledger and chat records (Casino Mates, subject to responsible-play and moderation retention in the Privacy Policy)</td>
                   <td>Permanently deleted from our cloud backend</td>
                   <td>Immediate (in-app) or within 7 days</td>
                 </tr>
@@ -425,7 +425,7 @@ export function renderDeleteAccountPage() {
   return renderLayout({
     title: `Account Deletion — ${STUDIO_NAME}`,
     description:
-      "Instructions to permanently delete your GameHub, Hatchy, CarFlip or ManageMyProperty account and associated user data from Baking Soda Studios.",
+      "Instructions to permanently delete your GameHub, Hatchy, CarFlip, ManageMyProperty or Casino Mates account and associated user data from Baking Soda Studios.",
     canonicalPath: "/delete-account",
     activeNav: "delete",
     bodyHtml,
@@ -442,8 +442,8 @@ export function renderPrivacyPage() {
           <h1>${STUDIO_NAME} Privacy Policy</h1>
           <p class="section-sub">Last updated: 19 December 2026 &middot; Contact: ${CONTACT_EMAIL}</p>
           <p class="section-sub">
-            This policy covers <strong>GameHub</strong>, <strong>Hatchy</strong>, <strong>CarFlip</strong> and
-            <strong>ManageMyProperty</strong>. Baking Soda Studios is an Australian sole-trader business.
+            This policy covers <strong>GameHub</strong>, <strong>Hatchy</strong>, <strong>CarFlip</strong>,
+            <strong>ManageMyProperty</strong> and <strong>Casino Mates</strong>. Baking Soda Studios is an Australian sole-trader business.
             We handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the
             Australian Privacy Principles.
           </p>
@@ -461,7 +461,7 @@ export function renderPrivacyPage() {
             </p>
             <p style="margin-bottom:0">
               If you never create an account, the only information that leaves your device is the advertising
-              and diagnostics data described in sections 5 and 6 (Hatchy and CarFlip free tier; GameHub), plus
+              and diagnostics data described in sections 6 and 7 (Hatchy and CarFlip free tier; GameHub), plus
               anything you choose to send us, such as a support email.
             </p>
           </section>
@@ -506,9 +506,34 @@ export function renderPrivacyPage() {
           </section>
 
           <section class="info-card">
-            <h2>5. Advertising</h2>
+            <h2>5. Casino Mates (Strictly 18+)</h2>
             <p>
-              The free tier of Hatchy and CarFlip, and GameHub, show advertising provided by Google AdMob
+              Casino Mates is an adults-only social casino with simulated gambling (slot machines, poker,
+              bingo and scratchies) using <strong>non-redeemable play credits only</strong>. Credits have no
+              cash value, cannot be bought with winnings, transferred or cashed out, and winning does not
+              win real money or prizes. Casino Mates is strictly for users aged 18 and over, and we may
+              use age-assurance checks to verify that before play.
+            </p>
+            <ul class="step-list">
+              <li><strong>Account details:</strong> email address, username, authentication user ID and age-assurance status, when you sign up with email/password or sign in with Google or Apple. Guest play may use a temporary guest identifier.</li>
+              <li><strong>Gameplay records:</strong> play-credit balances and ledger, spins and game results, levels and unlocks, daily bonuses, friends and invites, and notifications, stored with our cloud provider Supabase so games can be settled server-side and progress kept across sessions.</li>
+              <li><strong>Chat and user content:</strong> room chat messages and reports you submit, processed to run moderated rooms, investigate abuse and enforce our rules. Do not share personal details in chat.</li>
+              <li><strong>Voice and video (optional):</strong> poker rooms offer opt-in voice/video. Camera and microphone are used only after you opt in; media streams peer-to-peer between players and is not recorded or stored by us.</li>
+              <li><strong>Responsible-play records:</strong> pre-commitment limits, reality-check and self-exclusion or play-break settings, kept so those protections can be enforced, including after account changes as far as practicable.</li>
+              <li><strong>Advertising and diagnostics:</strong> Casino Mates shows advertising (see section 6) and collects crash, performance and product-interaction diagnostics to keep the service stable and fair. We do not collect precise location, contacts, health or financial information, and we do not sell personal information.</li>
+              <li><strong>Purchases:</strong> if in-app purchases are offered, they are billed by Apple or Google; we receive receipts and purchase status only, never card details (see section 3).</li>
+            </ul>
+            <p style="margin-bottom:0">
+              If gambling stops being fun, help is available in Australia from Gambling Help Online on
+              1800 858 858. You can delete your Casino Mates account and associated data in-app or by
+              contacting us (see section 11).
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>6. Advertising</h2>
+            <p>
+              The free tier of Hatchy and CarFlip, GameHub and Casino Mates show advertising provided by Google AdMob
               (GameHub may also use Unity Ads). ManageMyProperty shows no advertising. Ad providers may
               collect device advertising identifiers, IP address (used for approximate region), and ad
               interaction data to serve, cap and measure ads, under their own privacy policies.
@@ -516,13 +541,13 @@ export function renderPrivacyPage() {
             <p style="margin-bottom:0">
               Where required, we ask for consent first: Google's User Messaging Platform (UMP) consent in
               regions that require it, and Apple's App Tracking Transparency prompt on iOS before any
-              tracking for personalised ads. Subscribers to Hatchy or CarFlip see no ads. You can change ad
+              tracking for personalised ads. Subscribers to Hatchy or CarFlip see no ads. Casino Mates advertising is directed at adults only, and we do not knowingly serve gambling advertising inside Casino Mates. You can change ad
               consent in the app's settings and in your device settings.
             </p>
           </section>
 
           <section class="info-card">
-            <h2>6. Analytics and Diagnostics</h2>
+            <h2>7. Analytics and Diagnostics</h2>
             <p style="margin-bottom:0">
               Hatchy and GameHub use Firebase Analytics, Crashlytics and Performance to understand feature
               use, fix crashes and monitor stability (app opens, screen views, crash logs, device model and
@@ -533,7 +558,7 @@ export function renderPrivacyPage() {
           </section>
 
           <section class="info-card">
-            <h2>7. Device Permissions and On-Device Processing</h2>
+            <h2>8. Device Permissions and On-Device Processing</h2>
             <ul class="step-list">
               <li><strong>Camera and photos:</strong> only when you choose to take or attach a photo or document. Attachments stay on your device unless you sync them.</li>
               <li><strong>Receipt/document scanning (CarFlip, ManageMyProperty):</strong> text recognition (OCR) runs on your device; scanned images are not sent to us unless you sync the record they belong to.</li>
@@ -544,7 +569,7 @@ export function renderPrivacyPage() {
           </section>
 
           <section class="info-card">
-            <h2>8. How We Protect Your Information</h2>
+            <h2>9. How We Protect Your Information</h2>
             <p style="margin-bottom:0">
               All network traffic between the apps and our backend is encrypted in transit (HTTPS/TLS).
               Cloud data is protected by per-account access controls (row-level security) so an account can
@@ -557,7 +582,7 @@ export function renderPrivacyPage() {
           </section>
 
           <section class="info-card">
-            <h2>9. Sharing and Service Providers</h2>
+            <h2>10. Sharing and Service Providers</h2>
             <p>
               We share personal information only with the providers needed to run the apps, and only for
               that purpose: Supabase (accounts, database and file storage for cloud sync), Apple and Google
@@ -570,7 +595,7 @@ export function renderPrivacyPage() {
           </section>
 
           <section class="info-card">
-            <h2>10. Retention, Access, Correction and Deletion</h2>
+            <h2>11. Retention, Access, Correction and Deletion</h2>
             <p>
               Local records remain on your device until you delete them or uninstall the app. Cloud records
               are kept while your account exists. You can permanently delete your account and synced cloud
@@ -589,18 +614,19 @@ export function renderPrivacyPage() {
           </section>
 
           <section class="info-card">
-            <h2>11. Children</h2>
+            <h2>12. Children</h2>
             <p style="margin-bottom:0">
               Our apps' account, subscription and advertising features are intended for users aged 13 and
-              older, and Hatchy, CarFlip and ManageMyProperty accounts are intended for adults managing
-              their own animals, vehicles or properties. We do not knowingly collect personal information
-              from children under 13. If you believe a child has provided us personal information, contact
+              older, Hatchy, CarFlip and ManageMyProperty accounts are intended for adults managing
+              their own animals, vehicles or properties, and <strong>Casino Mates is strictly 18+</strong>
+              with simulated gambling. We do not knowingly collect personal information
+              from children under 13, or from anyone under 18 in Casino Mates. If you believe a child has provided us personal information, contact
               us and we will delete it.
             </p>
           </section>
 
           <section class="info-card">
-            <h2>12. Changes and Contact</h2>
+            <h2>13. Changes and Contact</h2>
             <p style="margin-bottom:0">
               We may update this policy as the apps change; the current version will always be at this page
               with its updated date. Material changes will be notified in-app or by email where practical.
@@ -614,7 +640,7 @@ export function renderPrivacyPage() {
   return renderLayout({
     title: `Privacy Policy — ${STUDIO_NAME}`,
     description:
-      "Privacy Policy for Baking Soda Studios apps GameHub, Hatchy, CarFlip and ManageMyProperty: offline-first records, optional accounts and cloud sync, subscriptions, advertising, analytics, security and account deletion.",
+      "Privacy Policy for Baking Soda Studios apps GameHub, Hatchy, CarFlip, ManageMyProperty and Casino Mates: offline-first records, optional accounts and cloud sync, subscriptions, advertising, analytics, security and account deletion.",
     canonicalPath: "/privacy",
     activeNav: "privacy",
     bodyHtml,
