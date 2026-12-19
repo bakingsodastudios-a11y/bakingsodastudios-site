@@ -277,8 +277,8 @@ export const APPS = [
     "accent": "#8B5CF6",
     "accent2": "#2DD4BF",
     "tagline": "Tactile color-sorting liquid puzzle with smooth pours and escalating levels.",
-    "summary": "Potion-themed water-sort puzzle in Android beta testing, with in-app purchases. Testers wanted.",
-    "overview": "Magical Water Sort refines the classic liquid-pouring puzzle with crisp animations, balanced level curves, undo, extra tubes, daily rewards and a crystal shop. Version 1.0 is in beta testing on Google Play with payments set up; more testers are needed before public release. Contact the developer for tester access.",
+    "summary": "Potion-themed water-sort puzzle in Android beta testing. Testers wanted.",
+    "overview": "Magical Water Sort refines the classic liquid-pouring puzzle with crisp animations, balanced level curves, undo, extra tubes, daily rewards. Version 1.0 is in beta testing on Google Play; more testers are needed before public release. Contact the developer for tester access.",
     "features": [
       {
         "title": "Balanced Progressive Levels",
@@ -295,7 +295,7 @@ export const APPS = [
         "done": true
       },
       {
-        "label": "In-app purchases & ads integrated",
+        "label": "Polish and progression systems",
         "done": true
       },
       {
