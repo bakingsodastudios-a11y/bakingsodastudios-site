@@ -445,20 +445,30 @@ export function renderPrivacyPage() {
         <div class="doc-header">
           <span class="eyebrow">Privacy Policy</span>
           <h1>${STUDIO_NAME} &amp; GameHub Privacy Policy</h1>
-          <p class="section-sub">Last updated: November 24, 2026 &middot; Contact: ${CONTACT_EMAIL}</p>
+          <p class="section-sub">Last updated: December 17, 2026 &middot; Contact: ${CONTACT_EMAIL}</p>
         </div>
 
         <div class="doc-stack">
           <section class="info-card">
             <h2>1. Information We Collect</h2>
             <p>
-              Baking Soda Studios builds apps designed to respect player privacy. Most utility apps operate primarily
-              on-device, while <strong>GameHub</strong> optionally uses cloud services for online features:
+              Baking Soda Studios builds apps designed to respect player privacy. Our utility apps
+              (<strong>Hatchy</strong>, <strong>CarFlip</strong> and <strong>ManageMyProperty</strong>) work
+              local-first: your records stay on your device unless you create an account and enable optional
+              cloud sync (a subscription feature), in which case the records and media you sync are stored
+              with our cloud provider, Supabase, so they can sync across your devices. Each app has its own
+              account and data separation. <strong>GameHub</strong> optionally uses cloud services for online
+              features:
             </p>
             <ul class="step-list">
               <li><strong>Account details (optional):</strong> Name, email address, and authentication user ID when you create an account or sign in via Google, Apple, or email.</li>
               <li><strong>Gameplay &amp; purchases:</strong> Cloud game saves, leaderboard scores, virtual coin balances, and verified Google Play / Apple StoreKit purchase history.</li>
               <li><strong>Diagnostics &amp; analytics:</strong> Crash logs and app performance diagnostics (Firebase Crashlytics / Analytics) used solely to fix bugs and improve stability.</li>
+              <li><strong>Utility app accounts &amp; sync (optional):</strong> Email address, authentication user ID,
+              subscription/entitlement status verified with Apple/Google, and the app records and media you choose
+              to sync. Sign-in security may use Cloudflare Turnstile bot checks and optional two-factor
+              authentication. Cloud sync requires an active subscription; local records remain on your device
+              if you do not subscribe.</li>
               <li><strong>Advertising identifiers:</strong> Device advertising IDs and approximate IP-based region used by Google AdMob and Unity Ads to serve and measure ads.</li>
             </ul>
           </section>
@@ -478,11 +488,15 @@ export function renderPrivacyPage() {
           <section class="info-card">
             <h2>3. Children &amp; Account Deletion</h2>
             <p>
-              GameHub's online account and advertising features are intended for users aged 13 and older. We do not
+              GameHub's online account and advertising features are intended for users aged 13 and older.
+              Hatchy, CarFlip and ManageMyProperty accounts are intended for adults managing their own
+              animals, vehicles or properties. We do not
               knowingly collect personal information from children under 13.
             </p>
             <p style="margin-bottom:0">
-              You may permanently delete your account and associated cloud data at any time inside the app or via our
+              You may permanently delete your GameHub account and associated cloud data at any time inside the app,
+              and may request deletion of a Hatchy, CarFlip or ManageMyProperty account and its synced cloud data
+              by emailing us, or via our
               <a href="/delete-account" style="color:#7dd3fc;text-decoration:underline">Account Deletion page</a>.
             </p>
           </section>
