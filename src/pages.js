@@ -657,8 +657,8 @@ export function renderTermsPage() {
           <h1>${STUDIO_NAME} Terms of Service</h1>
           <p class="section-sub">Last updated: 19 December 2026 &middot; Contact: ${CONTACT_EMAIL}</p>
           <p class="section-sub">
-            These terms cover <strong>GameHub</strong>, <strong>Hatchy</strong>, <strong>CarFlip</strong> and
-            <strong>ManageMyProperty</strong> (the "apps"), provided by Baking Soda Studios, an Australian
+            These terms cover <strong>GameHub</strong>, <strong>Hatchy</strong>, <strong>CarFlip</strong>,
+            <strong>ManageMyProperty</strong> and <strong>Casino Mates</strong> (the "apps"), provided by Baking Soda Studios, an Australian
             sole-trader business. By downloading or using an app you agree to these terms. If you do not
             agree, do not use the apps.
           </p>
@@ -698,8 +698,8 @@ export function renderTermsPage() {
               Accounts are optional and per-app. Keep your sign-in details secure, use a strong unique
               password, and enable two-factor authentication where offered. You are responsible for activity
               under your account. Tell us promptly at ${CONTACT_EMAIL} if you suspect unauthorised access.
-              You must be at least 13 to create an account, and an adult to hold a Hatchy, CarFlip or
-              ManageMyProperty subscription account. We may suspend or close accounts used for fraud, abuse,
+              You must be at least 13 to create an account, an adult to hold a Hatchy, CarFlip or
+              ManageMyProperty subscription account, and at least 18 to use Casino Mates at all (section 5). We may suspend or close accounts used for fraud, abuse,
               or attacks on the service.
             </p>
           </section>
@@ -717,8 +717,32 @@ export function renderTermsPage() {
             </ul>
           </section>
 
+
           <section class="info-card">
-            <h2>5. Acceptable Use</h2>
+            <h2>5. Casino Mates — Simulated Gambling, Strictly 18+</h2>
+            <p>
+              <strong>Casino Mates is an adults-only social casino for entertainment only. It is simulated
+              gambling: it does not offer real-money gambling, betting or wagering of any kind.</strong>
+              Casino Mates is not a casino, bookmaker, wagering service or lottery, is not licensed as one,
+              and must not be used as one. Nothing in Casino Mates is a deposit, withdrawal, bet, stake,
+              payout, prize or financial product.
+            </p>
+            <ul class="step-list">
+              <li><strong>Strictly 18+:</strong> you must be at least 18 years old — and at least the legal gambling age where you live, if that is higher — to download, access or use Casino Mates. Casino Mates is rated R 18+ in Australia and 18+ in the app stores because it contains frequent simulated gambling. Do not use Casino Mates if you are under 18, if simulated gambling is unlawful where you are, or if you are self-excluded from gambling or casino-style games. We may use age-assurance checks and may suspend or permanently close an account we reasonably believe belongs to a person under 18 or is being used to evade an age or exclusion control. Parents and guardians should use device and store parental controls to prevent access by minors.</li>
+              <li><strong>Play credits have no value:</strong> coins, credits, chips, points, levels, items and every other virtual item in Casino Mates ("play credits") are fictional game units only. Play credits have <strong>no cash or monetary value</strong>, are not money, currency, cryptocurrency, stored value, a bank balance or property, and cannot be redeemed, cashed out, withdrawn, sold, traded, transferred, gifted, exchanged or converted into money, goods, services, prizes, gift cards or anything else of real-world value — by us or by anyone else. Winning play credits wins nothing of real-world value. There are no cash prizes. Any attempt to buy, sell, broker or cash out play credits or accounts outside the app is prohibited and may result in permanent closure of the account.</li>
+              <li><strong>No real-money outcome:</strong> success, balances, jackpots, streaks or results in Casino Mates do not indicate, predict or improve your chances in real-money gambling, and Casino Mates is not practice, training or a strategy for real-money gambling. Game outcomes are simulated, may use random-number generation and server-settled results, and past results do not guarantee or predict future results. Displayed return-to-player, odds or paytable information, if shown, describes the simulation only.</li>
+              <li><strong>Purchases buy entertainment only:</strong> if in-app purchases are offered in Casino Mates, they buy only a limited, revocable licence to use play credits or cosmetic/entertainment features inside the app. A purchase is not a deposit, stake or investment and can never produce a cash return. Play credits may expire, be capped, be adjusted to correct errors or abuse, or be removed when an account is closed, self-excluded, deleted or the service changes or ends, subject to your rights under the Australian Consumer Law. Purchases are billed and refunded by Apple or Google under their policies; deleting your account or self-excluding does not automatically refund a purchase or cancel a store subscription.</li>
+              <li><strong>Responsible play tools:</strong> Casino Mates is designed with responsible-play controls, which may include bet and win caps, spin-speed limits, no autoplay, pre-commitment loss, wager, purchase and time limits, reality checks, play breaks, and self-exclusion. Limits you set to protect yourself may take effect immediately when tightened and may be delayed (for example by 7 days) when loosened or removed, so they cannot be undone on impulse. Do not try to circumvent these controls, create another account to evade them, or play while a break or exclusion is in force.</li>
+              <li><strong>Self-exclusion and permanent ban:</strong> you may ask us at any time — in-app where the feature is available, or by emailing ${CONTACT_EMAIL} — to take a break, self-exclude for a period you choose, or <strong>permanently ban yourself from Casino Mates for life</strong>. A permanent ban is intended to be permanent: once applied, we will close or block the account, block re-registration using the identifiers and signals reasonably available to us, stop Casino Mates marketing to you, and we will not reverse the ban because you later ask us to, change your mind, or offer to pay. Self-exclusion and permanent bans apply to Casino Mates only; they do not exclude you from any other service. Account deletion is not a way around a ban: we may retain the minimum identifiers and records needed to enforce a ban, prevent evasion, meet legal obligations and resolve disputes, as explained in our Privacy Policy. If you believe a ban was applied to you in error or by someone else, contact us and we will review the evidence, but a ban you requested for your own protection will not be lifted on request.</li>
+              <li><strong>Get help — Australia:</strong> if gambling or casino-style play stops being fun, causes distress, or you feel an urge to gamble, stop playing and seek support. <strong>Gambling Help Online</strong> and the <strong>National Gambling Helpline — 1800 858 858</strong> — provide free, confidential support 24 hours a day, 7 days a week in Australia: <a href="https://www.gamblinghelponline.org.au" style="color:#7dd3fc;text-decoration:underline">gamblinghelponline.org.au</a>. <strong>BetStop</strong>, the National Self-Exclusion Register (<a href="https://www.betstop.gov.au" style="color:#7dd3fc;text-decoration:underline">betstop.gov.au</a>), lets you exclude yourself from all Australian licensed online and phone wagering services for 3 months up to a lifetime; BetStop covers licensed wagering services and does not itself block Casino Mates, which is why we offer our own self-exclusion and permanent ban above. If you are outside Australia, contact your local gambling support service. If you are in crisis or may harm yourself, call emergency services (000 in Australia) or Lifeline on 13 11 14.</li>
+              <li><strong>Advertising:</strong> Casino Mates may show advertising directed at adults. We do not knowingly show real-money gambling advertising inside Casino Mates or direct you to real-money casinos, bookmakers or wagering services, and Casino Mates must not be promoted as a way to win money or prizes. Rewarded advertising, if offered, grants play credits only, remains subject to responsible-play limits, and will not be offered to bypass a break, limit or self-exclusion. Report an advertisement that appears to promote real-money gambling to ${CONTACT_EMAIL}.</li>
+              <li><strong>Fair play and social features:</strong> chat, friends, poker rooms and any voice/video features are for adult social play. Do not harass, threaten, groom, impersonate, defraud or solicit other players; do not arrange real-money side bets, loans, credit sales or off-app gambling through Casino Mates; and do not cheat, use bots or automation, exploit bugs, collude to manipulate outcomes, or interfere with servers, ledgers or other players. We may moderate content, void simulated results affected by error, cheating or abuse, adjust play-credit balances, and suspend or permanently ban accounts for breaches. Simulated results affected by a technical error are not a promise of any real-world payment.</li>
+              <li><strong>Availability and jurisdiction:</strong> Casino Mates may not be available in every country or region, and features, games, limits and offers may vary or be withdrawn to comply with law, classification, store policy or responsible-play requirements. You are responsible for ensuring your use is lawful where you are. Nothing in this section limits your rights under the Australian Consumer Law or other law that cannot lawfully be excluded, and nothing in these terms makes Casino Mates a licensed gambling service or creates any entitlement to money or prizes.</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <h2>6. Acceptable Use</h2>
             <p style="margin-bottom:0">
               Do not misuse the apps or our backend: no attempting to access other users' data, probing or
               overloading the service, circumventing subscription or security controls, uploading unlawful
@@ -729,7 +753,7 @@ export function renderTermsPage() {
           </section>
 
           <section class="info-card">
-            <h2>6. Information in the Apps Is Not Professional Advice</h2>
+            <h2>7. Information in the Apps Is Not Professional Advice</h2>
             <p style="margin-bottom:0">
               The apps are record-keeping and tracking tools. Hatchy incubation schedules, CarFlip profit
               figures, ManageMyProperty rent, loan and tax summaries, and similar calculations or reminders
@@ -741,7 +765,7 @@ export function renderTermsPage() {
           </section>
 
           <section class="info-card">
-            <h2>7. Availability, Changes and Backups</h2>
+            <h2>8. Availability, Changes and Backups</h2>
             <p style="margin-bottom:0">
               We work to keep the apps and cloud sync reliable, but we do not guarantee uninterrupted or
               error-free service. Features may change, and cloud services may be unavailable for maintenance
@@ -752,7 +776,7 @@ export function renderTermsPage() {
           </section>
 
           <section class="info-card">
-            <h2>8. Consumer Guarantees and Liability</h2>
+            <h2>9. Consumer Guarantees and Liability</h2>
             <p>
               Nothing in these terms excludes, restricts or modifies any consumer guarantee, right or remedy
               under the Australian Consumer Law or other applicable law that cannot lawfully be excluded.
@@ -769,7 +793,7 @@ export function renderTermsPage() {
           </section>
 
           <section class="info-card">
-            <h2>9. Account Deletion and Termination</h2>
+            <h2>10. Account Deletion and Termination</h2>
             <p style="margin-bottom:0">
               You can delete your account at any time in-app or by email — see our
               <a href="/delete-account" style="color:#7dd3fc;text-decoration:underline">Account Deletion page</a>.
@@ -780,7 +804,7 @@ export function renderTermsPage() {
           </section>
 
           <section class="info-card">
-            <h2>10. Privacy</h2>
+            <h2>11. Privacy</h2>
             <p style="margin-bottom:0">
               Our <a href="/privacy" style="color:#7dd3fc;text-decoration:underline">Privacy Policy</a>
               explains what information the apps collect and how it is handled. It forms part of these terms.
@@ -788,7 +812,7 @@ export function renderTermsPage() {
           </section>
 
           <section class="info-card">
-            <h2>11. Apple and Google Store Terms</h2>
+            <h2>12. Apple and Google Store Terms</h2>
             <p style="margin-bottom:0">
               If you downloaded an app from the Apple App Store, Apple's standard Licensed Application End
               User Licence Agreement also applies, Apple is not responsible for the apps or support, and Apple
@@ -799,7 +823,7 @@ export function renderTermsPage() {
           </section>
 
           <section class="info-card">
-            <h2>12. Governing Law and Changes</h2>
+            <h2>13. Governing Law and Changes</h2>
             <p style="margin-bottom:0">
               These terms are governed by the laws of South Australia and the Commonwealth of Australia, and
               you submit to the non-exclusive jurisdiction of its courts, without limiting consumer rights
@@ -816,7 +840,7 @@ export function renderTermsPage() {
   return renderLayout({
     title: `Terms of Service — ${STUDIO_NAME}`,
     description:
-      "Terms of Service for Baking Soda Studios apps GameHub, Hatchy, CarFlip and ManageMyProperty: licence, offline-first data, accounts, subscriptions, acceptable use, liability and Australian consumer law.",
+      "Terms of Service for Baking Soda Studios apps GameHub, Hatchy, CarFlip, ManageMyProperty and Casino Mates: licence, offline-first data, accounts, subscriptions, simulated gambling strictly 18+, self-exclusion and permanent ban, acceptable use, liability and Australian consumer law.",
     canonicalPath: "/terms",
     activeNav: "terms",
     bodyHtml,
