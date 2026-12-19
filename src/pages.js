@@ -7,7 +7,7 @@ function renderBadges(app) {
   return `
     <div class="badge-row">
       <span class="badge badge-accent">${escapeHtml(app.status)}</span>
-      <span class="badge badge-version">v${escapeHtml(app.version)}</span>
+      ${app.version ? `<span class="badge badge-version">v${escapeHtml(app.version)}</span>` : ""}
       ${platforms}
     </div>`;
 }
@@ -32,13 +32,6 @@ function renderAppCard(app) {
       </div>
       <div class="progress-wrap">
         ${renderBadges(app)}
-        <div class="progress-meta">
-          <span>Release readiness</span>
-          <strong>${Number(app.progress) || 0}%</strong>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-fill" style="width:${Math.max(0, Math.min(100, Number(app.progress) || 0))}%"></div>
-        </div>
         <a class="card-link-row" href="/apps/${escapeHtml(app.slug)}">
           <span>View app details &amp; milestones</span>
           <span aria-hidden="true">&rarr;</span>
@@ -81,7 +74,7 @@ export function renderHomePage(apps) {
             <div class="hero-stats">
               <span><strong>${apps.length}</strong> Active Apps</span>
               <span><strong>${crossPlatformCount}</strong> Android + iOS</span>
-              <span><strong>33</strong> Games in GameHub</span>
+              <span><strong>21</strong> Games in GameHub</span>
             </div>
           </div>
         </div>
@@ -97,13 +90,6 @@ export function renderHomePage(apps) {
             <p style="color:var(--ink-soft);margin:0 0 18px">${escapeHtml(featured.overview)}</p>
             <div class="progress-wrap" style="margin-bottom:20px">
               ${renderBadges(featured)}
-              <div class="progress-meta">
-                <span>Launch readiness</span>
-                <strong>${Number(featured.progress)}%</strong>
-              </div>
-              <div class="progress-track">
-                <div class="progress-fill" style="width:${Number(featured.progress)}%"></div>
-              </div>
             </div>
             <div class="hero-actions">
               <a class="btn btn-primary" href="/apps/${escapeHtml(featured.slug)}">Open GameHub Page</a>
@@ -120,7 +106,7 @@ export function renderHomePage(apps) {
         <div class="section-header">
           <div>
             <h2 class="section-title">Studio Portfolio</h2>
-            <p class="section-sub">Each app has its own dedicated page tracking features, versions, and launch progress.</p>
+            <p class="section-sub">Each app has its own dedicated page tracking features, platforms, and release status.</p>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Filter apps">
             <button class="filter-btn active" type="button" data-filter="all">All (${apps.length})</button>
@@ -140,13 +126,13 @@ export function renderHomePage(apps) {
         <div class="info-card">
           <h2>Build &amp; Release Progress</h2>
           <p>
-            Every app page above tracks live release versions and milestones as projects move from closed
-            testing into public Google Play and Apple App Store launches.
+            Every app page above tracks release status and milestones as projects move from development and testing into public Google Play and Apple App Store launches.
           </p>
           <ul class="milestone-list">
-            <li><span class="milestone-dot done"></span><span><strong>GameHub (live):</strong> 33 games, Skyward daily challenge, real players on the leaderboard</span></li>
+            <li><span class="milestone-dot done"></span><span><strong>GameHub (live on iOS):</strong> 21 games, Skyward daily challenge, real players on the leaderboard</span></li>
             <li><span class="milestone-dot done"></span><span><strong>Hatchy, CarFlip &amp; ManageMyProperty:</strong> Launching on the App Store &amp; Google Play — offline-first, optional cloud sync subscription</span></li>
-<li><span class="milestone-dot"></span><span><strong>Toolbox, ChargeSpec &amp; Magical Water Sort:</strong> Ongoing testing &amp; polish</span></li>
+<li><span class="milestone-dot"></span><span><strong>Magical Water Sort:</strong> Android beta testing — testers wanted</span></li>
+            <li><span class="milestone-dot"></span><span><strong>Toolbox, ChargeSpec, Neon Kitsune, Snake, Cortex Circuit &amp; PocketForge:</strong> In development</span></li>
           </ul>
         </div>
         <div class="info-card">
@@ -188,7 +174,7 @@ export function renderHomePage(apps) {
   return renderLayout({
     title: "Baking Soda Studios — Mobile Games & Practical Apps",
     description:
-      "Independent mobile studio creating GameHub, Hatchy, CarFlip, ChargeSpec, Toolbox, Magical Water Sort, and ManageMyProperty for Android and iOS.",
+      "Independent studio creating GameHub, Hatchy, CarFlip, ManageMyProperty, Magical Water Sort, Toolbox, ChargeSpec, Neon Kitsune, Snake, Cortex Circuit and PocketForge.",
     canonicalPath: "/",
     activeNav: "apps",
     bodyHtml,
@@ -227,7 +213,7 @@ export function renderAppPage(app, allApps) {
       <section class="section">
         <div class="section-header">
           <div>
-            <h2 class="section-title">Included Games (33 Titles)</h2>
+            <h2 class="section-title">Included Games (21 Titles)</h2>
             <p class="section-sub">All playable right out of the box inside ${escapeHtml(app.name)}.</p>
           </div>
         </div>
@@ -251,7 +237,7 @@ export function renderAppPage(app, allApps) {
     .filter((item) => item.slug !== app.slug)
     .map(
       (item) =>
-        `<a class="chip" href="/apps/${escapeHtml(item.slug)}">${escapeHtml(item.name)} &middot; ${Number(item.progress)}%</a>`,
+        `<a class="chip" href="/apps/${escapeHtml(item.slug)}">${escapeHtml(item.name)} &middot; ${escapeHtml(item.status)}</a>`,
     )
     .join("");
 
@@ -265,18 +251,11 @@ export function renderAppPage(app, allApps) {
           ${renderBadges(app)}
           <h1>${escapeHtml(app.name)}</h1>
           <p style="font-size:1.08rem;color:var(--ink-soft);max-width:65ch;margin:0 0 20px">${escapeHtml(app.tagline)}</p>
-          <div class="progress-wrap" style="max-width:480px;margin-bottom:22px">
-            <div class="progress-meta">
-              <span>Current release readiness</span>
-              <strong>${Number(app.progress)}% (${escapeHtml(app.status)})</strong>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width:${Number(app.progress)}%"></div>
-            </div>
-          </div>
           <div class="hero-actions">
             ${links.appStore ? `<a class="btn btn-primary" href="${escapeHtml(links.appStore)}" target="_blank" rel="noopener">Download on the App Store</a>` : ""}
-            ${links.support ? `<a class="btn ${links.appStore ? "btn-secondary" : "btn-primary"}" href="${escapeHtml(links.support)}">Contact Developer</a>` : ""}
+            ${links.googlePlay ? `<a class="btn btn-secondary" href="${escapeHtml(links.googlePlay)}" target="_blank" rel="noopener">${escapeHtml(links.googlePlayLabel || "Get it on Google Play")}</a>` : ""}
+            ${links.googlePlayComingSoon ? `<span class="btn btn-secondary" aria-disabled="true">Google Play coming soon</span>` : ""}
+            ${links.support ? `<a class="btn ${links.appStore || links.googlePlay ? "btn-secondary" : "btn-primary"}" href="${escapeHtml(links.support)}">Contact Developer</a>` : ""}
             ${links.privacy ? `<a class="btn btn-secondary" href="${escapeHtml(links.privacy)}">Privacy Policy</a>` : ""}
             ${links.terms ? `<a class="btn btn-secondary" href="${escapeHtml(links.terms)}">Terms of Service</a>` : ""}
             ${links.deleteAccount ? `<a class="btn btn-secondary" href="${escapeHtml(links.deleteAccount)}">Delete Account Info</a>` : ""}
