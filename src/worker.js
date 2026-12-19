@@ -36,14 +36,36 @@ const PUBLIC_ASSETS = {
   },
 };
 
+const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000",
+  // Inline <script> (home filter) and inline style attributes are used by
+  // pages.js, so 'unsafe-inline' is required until those are extracted.
+  // Everything else is locked to this origin.
+  "Content-Security-Policy": [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'none'",
+    "form-action 'self'",
+  ].join("; "),
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+};
+
 function htmlResponse(html, status = 200, method = "GET") {
   return new Response(method === "HEAD" ? null : html, {
     status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "public, max-age=300",
-      "X-Content-Type-Options": "nosniff",
-      "Referrer-Policy": "strict-origin-when-cross-origin",
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -74,7 +96,7 @@ function textResponse(body, contentType, cacheControl = "public, max-age=3600", 
     headers: {
       "Content-Type": contentType,
       "Cache-Control": cacheControl,
-      "X-Content-Type-Options": "nosniff",
+      ...SECURITY_HEADERS,
     },
   });
 }
@@ -98,7 +120,7 @@ export default {
     if (method !== "GET" && method !== "HEAD") {
       return new Response("Method Not Allowed", {
         status: 405,
-        headers: { Allow: "GET, HEAD" },
+        headers: { Allow: "GET, HEAD", ...SECURITY_HEADERS },
       });
     }
 
@@ -132,7 +154,7 @@ export default {
         cf: { cacheEverything: true, cacheTtl: 86400 },
       });
       if (!upstream.ok) {
-        return new Response("Asset unavailable", { status: 502 });
+        return new Response("Asset unavailable", { status: 502, headers: SECURITY_HEADERS });
       }
       if (method === "HEAD") {
         await upstream.body?.cancel();
@@ -142,7 +164,7 @@ export default {
         headers: {
           "Content-Type": assetEntry.contentType,
           "Cache-Control": "public, max-age=86400",
-          "X-Content-Type-Options": "nosniff",
+          ...SECURITY_HEADERS,
         },
       });
     }
