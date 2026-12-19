@@ -4,8 +4,8 @@ export const APPS = [
     "slug": "gamehub",
     "name": "GameHub",
     "category": "Games",
-    "status": "Pre-Launch",
-    "progress": 95,
+    "status": "Live",
+    "progress": 100,
     "version": "1.0.8",
     "platforms": [
       "Android",
@@ -14,8 +14,8 @@ export const APPS = [
     "featured": true,
     "accent": "#6366F1",
     "accent2": "#F59E0B",
-    "tagline": "20+ classic puzzle, word, card, and arcade games in one clean hub.",
-    "summary": "Daily challenges, global leaderboards, cloud saves, and 21 handcrafted mini-games built into a single fast mobile experience.",
+    "tagline": "33 classic puzzle, word, card, and arcade games in one clean hub.",
+    "summary": "Daily challenges, global leaderboards, cloud saves, and 33 handcrafted mini-games built into a single fast mobile experience.",
     "overview": "GameHub brings together word puzzles, classic board and card games, and bite-sized arcade hits in one cohesive app. Jump straight in as a guest or sign in to sync daily challenge streaks, cloud saves, coin balances, and achievements across Android and iOS.",
     "screenshots": [
       {
@@ -26,7 +26,7 @@ export const APPS = [
       {
         "src": "/assets/gamehub/02_games_grid.webp",
         "alt": "GameHub full game library showing arcade, card, word, and puzzle titles",
-        "caption": "21 Playable Games Library"
+        "caption": "33 Playable Games Library"
       },
       {
         "src": "/assets/gamehub/03_skyward.webp",
@@ -93,7 +93,7 @@ export const APPS = [
     ],
     "milestones": [
       {
-        "label": "21 playable games & overhaul UI complete",
+        "label": "33 playable games & Skyward daily challenge live",
         "done": true
       },
       {
@@ -105,11 +105,11 @@ export const APPS = [
         "done": true
       },
       {
-        "label": "Closed testing (Alpha) live & final TestFlight pass",
-        "done": false
+        "label": "Public launch with real players",
+        "done": true
       },
       {
-        "label": "Public Google Play & App Store launch",
+        "label": "Ongoing daily content & player growth",
         "done": false
       }
     ],
@@ -123,9 +123,9 @@ export const APPS = [
     "slug": "hatchy",
     "name": "Hatchy",
     "category": "Utilities",
-    "status": "Beta Testing",
-    "progress": 90,
-    "version": "1.0.1",
+    "status": "Launching",
+    "progress": 100,
+    "version": "1.0.3",
     "platforms": [
       "Android",
       "iOS"
@@ -135,7 +135,7 @@ export const APPS = [
     "accent2": "#FB923C",
     "tagline": "Incubation and hatching companion for backyard breeders and homesteaders.",
     "summary": "Track incubation days, temperature and humidity targets, turning schedules, and hatch logs per clutch.",
-    "overview": "Hatchy keeps every incubator batch organized from set day to lockdown and hatch. Monitor target species schedules, log candling notes, catch temperature or humidity drift early, and track hatch rates over time.",
+    "overview": "Hatchy keeps every incubator batch organized from set day to lockdown and hatch. Monitor target species schedules, log candling notes, catch temperature or humidity drift early, and track hatch rates over time. The full core works offline on your device for free; an optional subscription adds an account, cloud sync/backup across devices and removes ads.",
     "features": [
       {
         "title": "Batch & Clutch Timers",
@@ -148,20 +148,23 @@ export const APPS = [
     ],
     "milestones": [
       {
-        "label": "Core batch tracker & species presets",
+        "label": "Offline-first core complete \u2014 full app works on-device, free",
         "done": true
       },
       {
-        "label": "Reminders & candling history",
+        "label": "Optional account + cloud sync subscription (Standard/Supporter)",
         "done": true
       },
       {
-        "label": "iOS & Android beta verification",
+        "label": "App Store & Google Play launch",
         "done": false
       }
     ],
     "links": {
+      "appStore": "https://apps.apple.com/app/id6813564945",
       "privacy": "/privacy",
+      "terms": "/terms",
+      "deleteAccount": "/delete-account",
       "support": "mailto:bakingsodastudios@gmail.com?subject=Hatchy%20Support"
     }
   },
@@ -169,18 +172,19 @@ export const APPS = [
     "slug": "carflip",
     "name": "CarFlip",
     "category": "Utilities",
-    "status": "Closed Testing",
-    "progress": 88,
-    "version": "1.0.9",
+    "status": "Launching",
+    "progress": 100,
+    "version": "1.0.11",
     "platforms": [
-      "Android"
+      "Android",
+      "iOS"
     ],
     "featured": false,
     "accent": "#EF4444",
     "accent2": "#F97316",
     "tagline": "Vehicle flip, repair cost, and profit margin ledger.",
     "summary": "Track purchase prices, parts, workshop expenses, and real net profit across every vehicle project.",
-    "overview": "CarFlip replaces messy spreadsheets for mechanics and car flippers. Keep itemized parts receipts, registration and transport fees, repair logs, and sale outcomes organized per VIN or project so you always know your true margin.",
+    "overview": "CarFlip replaces messy spreadsheets for mechanics and car flippers. Keep itemized parts receipts, registration and transport fees, repair logs, and sale outcomes organized per VIN or project so you always know your true margin. The full core works offline on your device for free; an optional subscription adds an account, cloud sync/backup across devices and removes ads.",
     "features": [
       {
         "title": "Project Cost Breakdown",
@@ -193,20 +197,23 @@ export const APPS = [
     ],
     "milestones": [
       {
-        "label": "Vehicle ledger, receipts & profit metrics",
+        "label": "Offline-first core complete \u2014 full app works on-device, free",
         "done": true
       },
       {
-        "label": "Closed testing track rollout",
+        "label": "Optional account + cloud sync subscription (Standard/Supporter)",
         "done": true
       },
       {
-        "label": "Public Play Store release",
+        "label": "App Store & Google Play launch",
         "done": false
       }
     ],
     "links": {
+      "appStore": "https://apps.apple.com/app/id6815463399",
       "privacy": "/privacy",
+      "terms": "/terms",
+      "deleteAccount": "/delete-account",
       "support": "mailto:bakingsodastudios@gmail.com?subject=CarFlip%20Support"
     }
   },
@@ -215,7 +222,7 @@ export const APPS = [
     "name": "ChargeSpec",
     "category": "Utilities",
     "status": "In Testing",
-    "progress": 80,
+    "progress": 70,
     "version": "1.0.0",
     "platforms": [
       "Android",
@@ -258,10 +265,10 @@ export const APPS = [
   },
   {
     "slug": "adetoolbox",
-    "name": "ADE Toolbox",
+    "name": "Toolbox",
     "category": "Utilities",
     "status": "In Testing",
-    "progress": 75,
+    "progress": 85,
     "version": "1.0.0",
     "platforms": [
       "Android"
@@ -271,7 +278,7 @@ export const APPS = [
     "accent2": "#0EA5E9",
     "tagline": "Practical compliance and PDF reporting tools for the electrical trade.",
     "summary": "Streamlined smoke alarm compliance checks, job site checklists, and clean client-ready PDF exports.",
-    "overview": "Built around real Australian electrical trade workflows, ADE Toolbox helps sparkies capture smoke alarm serials, compliance checks, and site photos on the job, generating tidy PDF documentation on the spot.",
+    "overview": "Built around real Australian electrical trade workflows, Toolbox helps sparkies capture smoke alarm serials, compliance checks, and site photos on the job, generating tidy PDF documentation on the spot.",
     "features": [
       {
         "title": "Smoke Alarm Compliance Logs",
@@ -298,7 +305,7 @@ export const APPS = [
     ],
     "links": {
       "privacy": "/privacy",
-      "support": "mailto:bakingsodastudios@gmail.com?subject=ADE%20Toolbox%20Support"
+      "support": "mailto:bakingsodastudios@gmail.com?subject=Toolbox%20Support"
     }
   },
   {
@@ -350,18 +357,19 @@ export const APPS = [
     "slug": "managemyproperty",
     "name": "ManageMyProperty",
     "category": "Utilities",
-    "status": "In Development",
-    "progress": 65,
-    "version": "0.1.0",
+    "status": "Launching",
+    "progress": 100,
+    "version": "1.0.2",
     "platforms": [
-      "Android"
+      "Android",
+      "iOS"
     ],
     "featured": false,
     "accent": "#10B981",
     "accent2": "#14B8A6",
     "tagline": "Local-first rental property, lease, and maintenance expense tracker.",
     "summary": "Organize properties, rent schedules, maintenance receipts, and annual expenses privately on your device.",
-    "overview": "ManageMyProperty gives independent landlords a private, local-first workspace to track rental properties, lease dates, maintenance tasks, and expense categories without mandatory cloud subscriptions.",
+    "overview": "ManageMyProperty gives independent landlords a private, local-first workspace to track rental properties, lease dates, maintenance tasks, and expense categories without mandatory cloud subscriptions. The full core works offline on your device for free; an optional subscription adds an account, cloud sync/backup across devices.",
     "features": [
       {
         "title": "Local-First Privacy",
@@ -374,20 +382,23 @@ export const APPS = [
     ],
     "milestones": [
       {
-        "label": "Property & lease ledger foundation",
+        "label": "Offline-first core complete \u2014 full app works on-device, free",
         "done": true
       },
       {
-        "label": "Expense categorization & reminders",
-        "done": false
+        "label": "Optional account + cloud sync subscription (Standard/Supporter)",
+        "done": true
       },
       {
-        "label": "Closed beta testing",
+        "label": "App Store & Google Play launch",
         "done": false
       }
     ],
     "links": {
+      "appStore": "https://apps.apple.com/app/id6848884903",
       "privacy": "/privacy",
+      "terms": "/terms",
+      "deleteAccount": "/delete-account",
       "support": "mailto:bakingsodastudios@gmail.com?subject=ManageMyProperty%20Support"
     }
   }

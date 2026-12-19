@@ -145,9 +145,8 @@ export function renderHomePage(apps) {
           </p>
           <ul class="milestone-list">
             <li><span class="milestone-dot done"></span><span><strong>GameHub (live):</strong> 33 games, Skyward daily challenge, real players on the leaderboard</span></li>
-            <li><span class="milestone-dot done"></span><span><strong>Hatchy (85%):</strong> Cloud sync built; device testing and store setup remaining</span></li>
-            <li><span class="milestone-dot done"></span><span><strong>CarFlip (85%):</strong> Cloud sync built; device testing and store setup remaining</span></li>
-            <li><span class="milestone-dot"></span><span><strong>Toolbox (85%), ManageMyProperty (80%), ChargeSpec (70%) &amp; Magical Water Sort:</strong> Ongoing testing &amp; polish</span></li>
+            <li><span class="milestone-dot done"></span><span><strong>Hatchy, CarFlip &amp; ManageMyProperty:</strong> Launching on the App Store &amp; Google Play — offline-first, optional cloud sync subscription</span></li>
+<li><span class="milestone-dot"></span><span><strong>Toolbox, ChargeSpec &amp; Magical Water Sort:</strong> Ongoing testing &amp; polish</span></li>
           </ul>
         </div>
         <div class="info-card">
@@ -159,6 +158,7 @@ export function renderHomePage(apps) {
           <div class="hero-actions" style="margin-top:16px">
             <a class="btn btn-primary" href="mailto:${CONTACT_EMAIL}">Email Support</a>
             <a class="btn btn-secondary" href="/privacy">Privacy Policy</a>
+            <a class="btn btn-secondary" href="/terms">Terms of Service</a>
             <a class="btn btn-secondary" href="/delete-account">Delete Account</a>
             <a class="btn btn-secondary" href="https://ko-fi.com/bakingsodastudios" target="_blank" rel="noopener">Support on Ko-fi</a>
           </div>
@@ -275,8 +275,10 @@ export function renderAppPage(app, allApps) {
             </div>
           </div>
           <div class="hero-actions">
-            ${links.support ? `<a class="btn btn-primary" href="${escapeHtml(links.support)}">Contact Developer</a>` : ""}
+            ${links.appStore ? `<a class="btn btn-primary" href="${escapeHtml(links.appStore)}" target="_blank" rel="noopener">Download on the App Store</a>` : ""}
+            ${links.support ? `<a class="btn ${links.appStore ? "btn-secondary" : "btn-primary"}" href="${escapeHtml(links.support)}">Contact Developer</a>` : ""}
             ${links.privacy ? `<a class="btn btn-secondary" href="${escapeHtml(links.privacy)}">Privacy Policy</a>` : ""}
+            ${links.terms ? `<a class="btn btn-secondary" href="${escapeHtml(links.terms)}">Terms of Service</a>` : ""}
             ${links.deleteAccount ? `<a class="btn btn-secondary" href="${escapeHtml(links.deleteAccount)}">Delete Account Info</a>` : ""}
           </div>
         </section>
@@ -337,9 +339,9 @@ export function renderAppPage(app, allApps) {
 
 export function renderDeleteAccountPage() {
   const mailHref =
-    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Delete My GameHub Account")}` +
+    `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Delete My Account")}` +
     `&body=${encodeURIComponent(
-      "Hello Baking Soda Studios,\n\nPlease permanently delete my GameHub account and associated personal data.\n\nRegistered Email Address: \nSign-In Method (Google / Apple / Email): \n",
+      "Hello Baking Soda Studios,\n\nPlease permanently delete my account and associated personal data.\n\nApp (GameHub / Hatchy / CarFlip / ManageMyProperty): \nRegistered Email Address: \nSign-In Method (Google / Apple / Email): \n",
     )}`;
 
   const bodyHtml = `
@@ -347,10 +349,11 @@ export function renderDeleteAccountPage() {
       <div class="container">
         <a class="breadcrumb" href="/">&larr; Back to ${STUDIO_NAME}</a>
         <div class="doc-header">
-          <span class="eyebrow">GameHub &amp; Baking Soda Studios</span>
+          <span class="eyebrow">${STUDIO_NAME}</span>
           <h1>Account &amp; Data Deletion</h1>
           <p class="section-sub">
-            Request permanent deletion of your <strong>GameHub</strong> account and personal data managed by
+            Request permanent deletion of your <strong>GameHub</strong>, <strong>Hatchy</strong>,
+            <strong>CarFlip</strong> or <strong>ManageMyProperty</strong> account and personal data managed by
             <strong>${STUDIO_NAME}</strong>.
           </p>
         </div>
@@ -358,36 +361,44 @@ export function renderDeleteAccountPage() {
         <div class="doc-stack">
           <div class="two-col">
             <section class="info-card">
-              <h2>Option 1: Delete Immediately Inside GameHub</h2>
-              <p>If GameHub is installed on your device, you can permanently delete your account yourself at any time:</p>
+              <h2>Option 1: Delete Inside the App</h2>
+              <p>If the app is installed on your device, you can permanently delete your account yourself at any time:</p>
               <ol class="step-list">
-                <li>Open <strong>GameHub</strong> on your Android or iOS device.</li>
-                <li>Tap <strong>Settings</strong> (gear icon) in the top header.</li>
-                <li>Open <strong>Account</strong> and tap <strong>Delete Account</strong>.</li>
-                <li>Confirm the permanent deletion prompt.</li>
+                <li>Open the app and sign in.</li>
+                <li>Open <strong>Settings</strong> (gear icon), then <strong>Account</strong>.</li>
+                <li>Tap <strong>Delete Account</strong> and confirm (you may be asked to type DELETE and, if you use two-factor authentication, enter a code).</li>
               </ol>
               <p style="margin-bottom:0;margin-top:12px;font-size:0.9rem;color:var(--ink-muted)">
-                In-app deletion runs immediately on our backend servers and signs out your session.
+                In-app deletion runs on our backend and signs out your session. Records stored only on your
+                device stay on your device until you delete them in the app or uninstall it.
               </p>
             </section>
 
             <section class="info-card">
               <h2>Option 2: Request Deletion Online (No App Required)</h2>
               <p>
-                If you uninstalled GameHub or cannot access your device, submit an account deletion request to
-                our studio support address:
+                If you uninstalled the app or cannot access your device, email our support address:
               </p>
               <ol class="step-list">
                 <li>Use the button below to email <strong>${CONTACT_EMAIL}</strong> from your registered email address (or state your Google / Apple sign-in email).</li>
-                <li>Include the subject line <strong>Delete My GameHub Account</strong>.</li>
+                <li>Name the app and include the subject line <strong>Delete My Account</strong>.</li>
                 <li>We verify ownership and complete permanent deletion within <strong>7 days</strong>, sending email confirmation once finished.</li>
               </ol>
               <div class="hero-actions" style="margin-top:18px">
                 <a class="btn btn-primary" href="${escapeHtml(mailHref)}">Request Account Deletion</a>
-                <a class="btn btn-secondary" href="/apps/gamehub">GameHub Overview</a>
+                <a class="btn btn-secondary" href="/privacy">Privacy Policy</a>
               </div>
             </section>
           </div>
+
+          <section class="info-card">
+            <h2>Subscriptions Are Not Cancelled by Deleting Your Account</h2>
+            <p style="margin-bottom:0">
+              Deleting your account does <strong>not</strong> cancel an Apple App Store or Google Play
+              subscription. Cancel in your App Store or Google Play subscription settings to stop future
+              billing. Deleting your account also does not refund the current subscription period.
+            </p>
+          </section>
 
           <section class="info-card">
             <h2>Data Deleted vs. Data Retained</h2>
@@ -406,17 +417,22 @@ export function renderDeleteAccountPage() {
                   <td>Immediate (in-app) or within 7 days (email request)</td>
                 </tr>
                 <tr>
-                  <td>Cloud game saves, daily streaks, achievements, wallet coins &amp; inventory</td>
-                  <td>Permanently deleted across player tables</td>
+                  <td>Synced cloud records, photos, documents &amp; media (Hatchy / CarFlip / ManageMyProperty); cloud game saves, streaks, achievements, wallet coins &amp; inventory (GameHub)</td>
+                  <td>Permanently deleted from our cloud backend</td>
                   <td>Immediate (in-app) or within 7 days</td>
                 </tr>
                 <tr>
-                  <td>Leaderboard scores &amp; referral codes</td>
+                  <td>Leaderboard scores &amp; referral codes (GameHub)</td>
                   <td>Removed or unlinked from your identity</td>
                   <td>Immediate (in-app) or within 7 days</td>
                 </tr>
                 <tr>
-                  <td>In-app purchase receipts &amp; anti-fraud verification logs</td>
+                  <td>Records stored only on your device</td>
+                  <td>Not deleted by us — they remain under your control on your device</td>
+                  <td>Delete in-app or uninstall the app</td>
+                </tr>
+                <tr>
+                  <td>Purchase receipts &amp; anti-fraud verification logs</td>
                   <td>Personal user identifiers removed; minimal store transaction references retained where required for billing audit and fraud prevention</td>
                   <td>Retained only as long as required for legal, tax, and store compliance</td>
                 </tr>
@@ -428,9 +444,9 @@ export function renderDeleteAccountPage() {
     </div>`;
 
   return renderLayout({
-    title: `Account Deletion — GameHub & ${STUDIO_NAME}`,
+    title: `Account Deletion — ${STUDIO_NAME}`,
     description:
-      "Instructions to permanently delete your GameHub account and associated user data from Baking Soda Studios.",
+      "Instructions to permanently delete your GameHub, Hatchy, CarFlip or ManageMyProperty account and associated user data from Baking Soda Studios.",
     canonicalPath: "/delete-account",
     activeNav: "delete",
     bodyHtml,
@@ -444,60 +460,172 @@ export function renderPrivacyPage() {
         <a class="breadcrumb" href="/">&larr; Back to ${STUDIO_NAME}</a>
         <div class="doc-header">
           <span class="eyebrow">Privacy Policy</span>
-          <h1>${STUDIO_NAME} &amp; GameHub Privacy Policy</h1>
-          <p class="section-sub">Last updated: December 17, 2026 &middot; Contact: ${CONTACT_EMAIL}</p>
+          <h1>${STUDIO_NAME} Privacy Policy</h1>
+          <p class="section-sub">Last updated: 19 December 2026 &middot; Contact: ${CONTACT_EMAIL}</p>
+          <p class="section-sub">
+            This policy covers <strong>GameHub</strong>, <strong>Hatchy</strong>, <strong>CarFlip</strong> and
+            <strong>ManageMyProperty</strong>. Baking Soda Studios is an Australian sole-trader business.
+            We handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the
+            Australian Privacy Principles.
+          </p>
         </div>
 
         <div class="doc-stack">
           <section class="info-card">
-            <h2>1. Information We Collect</h2>
+            <h2>1. Offline-First: Your Records Stay on Your Device</h2>
             <p>
-              Baking Soda Studios builds apps designed to respect player privacy. Our utility apps
-              (<strong>Hatchy</strong>, <strong>CarFlip</strong> and <strong>ManageMyProperty</strong>) work
-              local-first: your records stay on your device unless you create an account and enable optional
-              cloud sync (a subscription feature), in which case the records and media you sync are stored
-              with our cloud provider, Supabase, so they can sync across your devices. Each app has its own
-              account and data separation. <strong>GameHub</strong> optionally uses cloud services for online
-              features:
+              Hatchy, CarFlip and ManageMyProperty are built offline-first. The full core app works on your
+              device with no account and no payment, and your records (flocks and incubations, vehicles and
+              costs, properties and tenancies, and the photos and documents you attach) are stored locally on
+              your device. We cannot see local-only records. Nothing is uploaded unless you create an
+              account, subscribe, and enable cloud sync.
+            </p>
+            <p style="margin-bottom:0">
+              If you never create an account, the only information that leaves your device is the advertising
+              and diagnostics data described in sections 5 and 6 (Hatchy and CarFlip free tier; GameHub), plus
+              anything you choose to send us, such as a support email.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>2. Accounts and Cloud Sync (Optional, Subscription)</h2>
+            <p>
+              An optional account plus an active subscription adds cloud sync and backup across your devices
+              (and, in Hatchy and CarFlip, removes advertising). Each app has its own separate account and
+              data separation: an account in one app does not give access to your data in another.
             </p>
             <ul class="step-list">
-              <li><strong>Account details (optional):</strong> Name, email address, and authentication user ID when you create an account or sign in via Google, Apple, or email.</li>
-              <li><strong>Gameplay &amp; purchases:</strong> Cloud game saves, leaderboard scores, virtual coin balances, and verified Google Play / Apple StoreKit purchase history.</li>
-              <li><strong>Diagnostics &amp; analytics:</strong> Crash logs and app performance diagnostics (Firebase Crashlytics / Analytics) used solely to fix bugs and improve stability.</li>
-              <li><strong>Utility app accounts &amp; sync (optional):</strong> Email address, authentication user ID,
-              subscription/entitlement status verified with Apple/Google, and the app records and media you choose
-              to sync. Sign-in security may use Cloudflare Turnstile bot checks and optional two-factor
-              authentication. Cloud sync requires an active subscription; local records remain on your device
-              if you do not subscribe.</li>
-              <li><strong>Advertising identifiers:</strong> Device advertising IDs and approximate IP-based region used by Google AdMob and Unity Ads to serve and measure ads.</li>
+              <li><strong>Account details:</strong> email address, display name (if provided by you or your sign-in provider), and an authentication user ID, when you sign up with email/password or sign in with Google or Apple. Passwords are hashed by our authentication provider; we never see or store your plain-text password.</li>
+              <li><strong>Synced records and media:</strong> the app records, photos and documents you choose to sync, stored with our cloud provider Supabase (Australian region) so they can sync between your devices. Access is restricted so each account can only read and write its own data.</li>
+              <li><strong>Security records:</strong> sign-in/session records, trusted-device records, and two-factor authentication (TOTP) enrolment if you enable it. Bot-protection checks (such as Cloudflare Turnstile) may process device and browser signals at sign-in where enabled.</li>
+              <li><strong>Announcements:</strong> the apps may fetch service announcements (for example maintenance notices) from our backend. Fetching announcements does not send us your records.</li>
+              <li><strong>ManageMyProperty collaborators:</strong> if you invite a collaborator to a property, we process the email address you enter to send the invitation, and the collaborator can access only the property data you share with them, at the role you set.</li>
+              <li><strong>Information about other people:</strong> records you enter may include details about other people (for example tenant names and contact details in ManageMyProperty, or buyer details in CarFlip). You are responsible for having a lawful basis to record and sync that information.</li>
             </ul>
           </section>
 
           <section class="info-card">
-            <h2>2. Encryption, Storage &amp; Consent</h2>
-            <p>
-              All network communication between our apps and backend services (Supabase, Firebase, Google AdMob,
-              Google Play Billing, and Apple StoreKit) is encrypted in transit over HTTPS/TLS.
-            </p>
+            <h2>3. Subscriptions and Purchases</h2>
             <p style="margin-bottom:0">
-              GameHub uses Google's User Messaging Platform (UMP) and Apple's App Tracking Transparency (ATT) prompt
-              where required so you can manage personalized ad consent preferences at any time inside <strong>Settings</strong>.
+              Subscriptions and in-app purchases are sold and billed by Apple (App Store) or Google
+              (Google Play). We do not receive or store your card or payment details. We receive purchase
+              receipts and subscription status from the store so we can verify your entitlement, prevent fraud,
+              and restore purchases. Current subscription prices are shown in each app before purchase
+              (in Australia, Standard A$3.99/month or A$29.99/year and Supporter A$5.99/month or
+              A$49.99/year for Hatchy, CarFlip and ManageMyProperty; prices may vary by region and over time).
             </p>
           </section>
 
           <section class="info-card">
-            <h2>3. Children &amp; Account Deletion</h2>
+            <h2>4. GameHub</h2>
+            <p style="margin-bottom:0">
+              GameHub optionally uses cloud services for online features: account details (name, email,
+              authentication ID) if you sign in with Google, Apple or email; cloud game saves, daily streaks,
+              leaderboard scores, virtual coin balances and achievements; and verified Google Play / Apple
+              purchase history. You can also play as a guest without an account.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>5. Advertising</h2>
             <p>
-              GameHub's online account and advertising features are intended for users aged 13 and older.
-              Hatchy, CarFlip and ManageMyProperty accounts are intended for adults managing their own
-              animals, vehicles or properties. We do not
-              knowingly collect personal information from children under 13.
+              The free tier of Hatchy and CarFlip, and GameHub, show advertising provided by Google AdMob
+              (GameHub may also use Unity Ads). ManageMyProperty shows no advertising. Ad providers may
+              collect device advertising identifiers, IP address (used for approximate region), and ad
+              interaction data to serve, cap and measure ads, under their own privacy policies.
             </p>
             <p style="margin-bottom:0">
-              You may permanently delete your GameHub account and associated cloud data at any time inside the app,
-              and may request deletion of a Hatchy, CarFlip or ManageMyProperty account and its synced cloud data
-              by emailing us, or via our
+              Where required, we ask for consent first: Google's User Messaging Platform (UMP) consent in
+              regions that require it, and Apple's App Tracking Transparency prompt on iOS before any
+              tracking for personalised ads. Subscribers to Hatchy or CarFlip see no ads. You can change ad
+              consent in the app's settings and in your device settings.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>6. Analytics and Diagnostics</h2>
+            <p style="margin-bottom:0">
+              Hatchy and GameHub use Firebase Analytics, Crashlytics and Performance to understand feature
+              use, fix crashes and monitor stability (app opens, screen views, crash logs, device model and
+              OS version, and a Firebase installation ID). CarFlip and ManageMyProperty do not include
+              analytics or crash-reporting SDKs. We do not sell personal information, and we do not use your
+              synced records for advertising.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>7. Device Permissions and On-Device Processing</h2>
+            <ul class="step-list">
+              <li><strong>Camera and photos:</strong> only when you choose to take or attach a photo or document. Attachments stay on your device unless you sync them.</li>
+              <li><strong>Receipt/document scanning (CarFlip, ManageMyProperty):</strong> text recognition (OCR) runs on your device; scanned images are not sent to us unless you sync the record they belong to.</li>
+              <li><strong>Notifications:</strong> reminders you set (for example incubation or rent reminders) are scheduled on your device.</li>
+              <li><strong>Microphone/speech (Hatchy, if used):</strong> only while you use voice input; speech may be processed by your device's speech-recognition service.</li>
+              <li>We do not collect precise location, contacts, health data or browsing history.</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <h2>8. How We Protect Your Information</h2>
+            <p style="margin-bottom:0">
+              All network traffic between the apps and our backend is encrypted in transit (HTTPS/TLS).
+              Cloud data is protected by per-account access controls (row-level security) so an account can
+              only access its own records, private file storage, hashed passwords, optional two-factor
+              authentication, and server-side subscription verification. No system is perfectly secure; keep
+              your device locked, use a strong unique password, and enable two-factor authentication where
+              offered. If we become aware of a data breach likely to cause serious harm, we will notify
+              affected users and the Office of the Australian Information Commissioner as required by law.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>9. Sharing and Service Providers</h2>
+            <p>
+              We share personal information only with the providers needed to run the apps, and only for
+              that purpose: Supabase (accounts, database and file storage for cloud sync), Apple and Google
+              (sign-in, subscriptions and purchase verification), Google AdMob and Unity (advertising, where
+              shown), Firebase/Google (analytics and diagnostics in Hatchy and GameHub), and Cloudflare
+              (website hosting and bot protection). Some providers may process data outside Australia under
+              their own privacy policies and safeguards. We may also disclose information if required by law.
+              We do not sell personal information.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>10. Retention, Access, Correction and Deletion</h2>
+            <p>
+              Local records remain on your device until you delete them or uninstall the app. Cloud records
+              are kept while your account exists. You can permanently delete your account and synced cloud
+              data in the app (Settings &rarr; Account &rarr; Delete Account) or by emailing us — see our
               <a href="/delete-account" style="color:#7dd3fc;text-decoration:underline">Account Deletion page</a>.
+              Deleting your account does not cancel an App Store or Google Play subscription; cancel in your
+              store subscription settings. Minimal purchase/fraud records may be retained where required for
+              legal, tax and store compliance.
+            </p>
+            <p style="margin-bottom:0">
+              You may request access to, or correction of, personal information we hold about you by emailing
+              <strong>${CONTACT_EMAIL}</strong>. We will respond within a reasonable time, generally within
+              30 days. If you are not satisfied with our response, you may complain to the Office of the
+              Australian Information Commissioner (oaic.gov.au).
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>11. Children</h2>
+            <p style="margin-bottom:0">
+              Our apps' account, subscription and advertising features are intended for users aged 13 and
+              older, and Hatchy, CarFlip and ManageMyProperty accounts are intended for adults managing
+              their own animals, vehicles or properties. We do not knowingly collect personal information
+              from children under 13. If you believe a child has provided us personal information, contact
+              us and we will delete it.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>12. Changes and Contact</h2>
+            <p style="margin-bottom:0">
+              We may update this policy as the apps change; the current version will always be at this page
+              with its updated date. Material changes will be notified in-app or by email where practical.
+              Questions: <strong>${CONTACT_EMAIL}</strong>.
             </p>
           </section>
         </div>
@@ -507,9 +635,185 @@ export function renderPrivacyPage() {
   return renderLayout({
     title: `Privacy Policy — ${STUDIO_NAME}`,
     description:
-      "Privacy Policy for Baking Soda Studios mobile applications including GameHub, covering data collection, encryption in transit, advertising consent, and account deletion.",
+      "Privacy Policy for Baking Soda Studios apps GameHub, Hatchy, CarFlip and ManageMyProperty: offline-first records, optional accounts and cloud sync, subscriptions, advertising, analytics, security and account deletion.",
     canonicalPath: "/privacy",
     activeNav: "privacy",
+    bodyHtml,
+  });
+}
+
+export function renderTermsPage() {
+  const bodyHtml = `
+    <div class="doc-page">
+      <div class="container">
+        <a class="breadcrumb" href="/">&larr; Back to ${STUDIO_NAME}</a>
+        <div class="doc-header">
+          <span class="eyebrow">Terms of Service</span>
+          <h1>${STUDIO_NAME} Terms of Service</h1>
+          <p class="section-sub">Last updated: 19 December 2026 &middot; Contact: ${CONTACT_EMAIL}</p>
+          <p class="section-sub">
+            These terms cover <strong>GameHub</strong>, <strong>Hatchy</strong>, <strong>CarFlip</strong> and
+            <strong>ManageMyProperty</strong> (the "apps"), provided by Baking Soda Studios, an Australian
+            sole-trader business. By downloading or using an app you agree to these terms. If you do not
+            agree, do not use the apps.
+          </p>
+        </div>
+
+        <div class="doc-stack">
+          <section class="info-card">
+            <h2>1. The Apps and Your Licence</h2>
+            <p style="margin-bottom:0">
+              We grant you a personal, non-exclusive, non-transferable, revocable licence to use the apps on
+              devices you own or control, for your own personal or internal business purposes, subject to
+              these terms and the rules of the store you downloaded from (Apple App Store or Google Play).
+              You must not copy, resell, reverse-engineer (except where the law allows), or use the apps to
+              break the law or infringe anyone's rights. All intellectual property in the apps remains ours
+              or our licensors'.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>2. Offline-First and Your Data</h2>
+            <p>
+              Hatchy, CarFlip and ManageMyProperty work offline: the full core app is free on your device
+              with no account. Records you create are yours. You are responsible for the accuracy of what
+              you enter, for keeping your own backups (export/backup features are provided in-app), and for
+              having a lawful basis to record information about other people (for example tenants or buyers).
+            </p>
+            <p style="margin-bottom:0">
+              If you enable cloud sync, you grant us the limited right to store, copy and transmit your
+              synced records and media solely to provide sync, backup and related features to you. We do not
+              claim ownership of your records and do not use them for advertising.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>3. Accounts</h2>
+            <p style="margin-bottom:0">
+              Accounts are optional and per-app. Keep your sign-in details secure, use a strong unique
+              password, and enable two-factor authentication where offered. You are responsible for activity
+              under your account. Tell us promptly at ${CONTACT_EMAIL} if you suspect unauthorised access.
+              You must be at least 13 to create an account, and an adult to hold a Hatchy, CarFlip or
+              ManageMyProperty subscription account. We may suspend or close accounts used for fraud, abuse,
+              or attacks on the service.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>4. Subscriptions and Purchases</h2>
+            <ul class="step-list">
+              <li><strong>What subscriptions add:</strong> for Hatchy, CarFlip and ManageMyProperty, an account with cloud sync/backup across devices and, in Hatchy and CarFlip, removal of advertising. The offline core remains free without a subscription. Supporter tiers add cosmetic/supporter features as described in-app.</li>
+              <li><strong>Prices:</strong> shown in the app before purchase, in your store currency. In Australia, Standard is A$3.99/month or A$29.99/year and Supporter is A$5.99/month or A$49.99/year. Prices may change; changes apply from the next renewal after notice through the store.</li>
+              <li><strong>Billing and auto-renewal:</strong> subscriptions are billed by Apple or Google to your store account and renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store or Google Play subscription settings. Deleting your app account does not cancel a store subscription.</li>
+              <li><strong>Trials and offers:</strong> if a free trial or promotional offer is shown, its terms are stated before purchase; unless cancelled, it converts to a paid subscription at the stated price. Promotional codes are single-use, non-transferable, and may be withdrawn if abused.</li>
+              <li><strong>Refunds:</strong> purchases are handled by Apple or Google under their refund policies. Nothing in these terms limits your rights under the Australian Consumer Law or other applicable consumer law, including rights to a remedy for a major failure.</li>
+              <li><strong>GameHub virtual items:</strong> coins and other virtual items have no cash value, cannot be redeemed or transferred outside the game, and may be adjusted to fix errors or abuse.</li>
+              <li><strong>Lapsed subscriptions:</strong> if a subscription ends, cloud sync stops and advertising may return in Hatchy/CarFlip, but your local records remain on your device and the offline core keeps working.</li>
+            </ul>
+          </section>
+
+          <section class="info-card">
+            <h2>5. Acceptable Use</h2>
+            <p style="margin-bottom:0">
+              Do not misuse the apps or our backend: no attempting to access other users' data, probing or
+              overloading the service, circumventing subscription or security controls, uploading unlawful
+              content, or using the apps to harass others or break the law. ManageMyProperty collaborators
+              may only access property data shared with them. We may limit, suspend or terminate access for
+              misuse, and cooperate with law enforcement where required.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>6. Information in the Apps Is Not Professional Advice</h2>
+            <p style="margin-bottom:0">
+              The apps are record-keeping and tracking tools. Hatchy incubation schedules, CarFlip profit
+              figures, ManageMyProperty rent, loan and tax summaries, and similar calculations or reminders
+              are general information based on what you enter — not veterinary, financial, tax, legal or
+              property-management advice. Check figures and obligations yourself or with a qualified
+              professional. You remain responsible for animal welfare, vehicle transactions, tenancy and tax
+              compliance, and any decisions you make using the apps.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>7. Availability, Changes and Backups</h2>
+            <p style="margin-bottom:0">
+              We work to keep the apps and cloud sync reliable, but we do not guarantee uninterrupted or
+              error-free service. Features may change, and cloud services may be unavailable for maintenance
+              or reasons outside our control; the offline core is designed to keep working without our
+              servers. Keep your own backups of important records using in-app export/backup. Service
+              announcements may be shown in-app.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>8. Consumer Guarantees and Liability</h2>
+            <p>
+              Nothing in these terms excludes, restricts or modifies any consumer guarantee, right or remedy
+              under the Australian Consumer Law or other applicable law that cannot lawfully be excluded.
+              Where the law allows us to limit our liability, our liability for a failure is limited, at our
+              option, to re-supplying the service or paying the cost of re-supply.
+            </p>
+            <p style="margin-bottom:0">
+              Subject to the paragraph above, the apps are provided "as is" and we are not liable for
+              indirect or consequential loss, loss of profits, or loss of data where you could reasonably
+              have kept a backup. Our total liability arising from the apps is limited to the amount you paid
+              us (through the stores) in the 12 months before the claim, except where the law does not allow
+              that limit.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>9. Account Deletion and Termination</h2>
+            <p style="margin-bottom:0">
+              You can delete your account at any time in-app or by email — see our
+              <a href="/delete-account" style="color:#7dd3fc;text-decoration:underline">Account Deletion page</a>.
+              Deletion removes your cloud account and synced data; local records stay on your device, and
+              store subscriptions must be cancelled separately. We may terminate access for serious or
+              repeated breaches of these terms.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>10. Privacy</h2>
+            <p style="margin-bottom:0">
+              Our <a href="/privacy" style="color:#7dd3fc;text-decoration:underline">Privacy Policy</a>
+              explains what information the apps collect and how it is handled. It forms part of these terms.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>11. Apple and Google Store Terms</h2>
+            <p style="margin-bottom:0">
+              If you downloaded an app from the Apple App Store, Apple's standard Licensed Application End
+              User Licence Agreement also applies, Apple is not responsible for the apps or support, and Apple
+              is a third-party beneficiary of these terms for enforcement purposes. Google Play downloads are
+              also subject to Google Play's terms. In case of conflict, store terms govern store billing and
+              refunds.
+            </p>
+          </section>
+
+          <section class="info-card">
+            <h2>12. Governing Law and Changes</h2>
+            <p style="margin-bottom:0">
+              These terms are governed by the laws of South Australia and the Commonwealth of Australia, and
+              you submit to the non-exclusive jurisdiction of its courts, without limiting consumer rights
+              where you live. We may update these terms as the apps change; the current version will be at
+              this page with its updated date, and material changes will be notified in-app or by email where
+              practical. Continuing to use the apps after a change means you accept the updated terms.
+              Questions: <strong>${CONTACT_EMAIL}</strong>.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>`;
+
+  return renderLayout({
+    title: `Terms of Service — ${STUDIO_NAME}`,
+    description:
+      "Terms of Service for Baking Soda Studios apps GameHub, Hatchy, CarFlip and ManageMyProperty: licence, offline-first data, accounts, subscriptions, acceptable use, liability and Australian consumer law.",
+    canonicalPath: "/terms",
+    activeNav: "terms",
     bodyHtml,
   });
 }

@@ -7,6 +7,7 @@ import {
   renderHomePage,
   renderNotFoundPage,
   renderPrivacyPage,
+  renderTermsPage,
 } from "./pages.js";
 import { STYLES_CSS } from "./styles_bundle.js";
 
@@ -105,6 +106,7 @@ function renderSitemap() {
   const urls = [
     "/",
     "/privacy",
+    "/terms",
     "/delete-account",
     ...APPS.map((app) => `/apps/${app.slug}`),
   ];
@@ -183,6 +185,10 @@ export default {
 
     if (path === "/privacy") {
       return htmlResponse(renderPrivacyPage(), 200, method);
+    }
+
+    if (path === "/terms") {
+      return htmlResponse(renderTermsPage(), 200, method);
     }
 
     if (path.startsWith("/apps/")) {

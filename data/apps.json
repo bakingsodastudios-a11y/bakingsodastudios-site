@@ -6,7 +6,10 @@
     "status": "Live",
     "progress": 100,
     "version": "1.0.8",
-    "platforms": ["Android", "iOS"],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
     "featured": true,
     "accent": "#6366F1",
     "accent2": "#F59E0B",
@@ -38,15 +41,39 @@
     "gameGroups": [
       {
         "title": "Word & Trivia",
-        "items": ["Skyward", "Word Search", "WordGrid", "Associations", "Hangman", "Letter Merger"]
+        "items": [
+          "Skyward",
+          "Word Search",
+          "WordGrid",
+          "Associations",
+          "Hangman",
+          "Letter Merger"
+        ]
       },
       {
         "title": "Puzzles & Strategy",
-        "items": ["Sudoku", "Gummy Pack", "Plumb Perfect", "Mow Master", "Lily Pond", "Snail Trail", "Kingdoms: Last Stand"]
+        "items": [
+          "Sudoku",
+          "Gummy Pack",
+          "Plumb Perfect",
+          "Mow Master",
+          "Lily Pond",
+          "Snail Trail",
+          "Kingdoms: Last Stand"
+        ]
       },
       {
         "title": "Cards & Arcade",
-        "items": ["Solitaire", "+4", "Brick Break", "Piano Rush", "Silverball Pinball", "Sky Temple", "Flap Bat", "Slime Bucket"]
+        "items": [
+          "Solitaire",
+          "+4",
+          "Brick Break",
+          "Piano Rush",
+          "Silverball Pinball",
+          "Sky Temple",
+          "Flap Bat",
+          "Slime Bucket"
+        ]
       }
     ],
     "features": [
@@ -64,11 +91,26 @@
       }
     ],
     "milestones": [
-      { "label": "33 playable games & Skyward daily challenge live", "done": true },
-      { "label": "Supabase cloud saves, wallets & daily leaderboards", "done": true },
-      { "label": "StoreKit 2 & Google Play Billing verification", "done": true },
-      { "label": "Public launch with real players", "done": true },
-      { "label": "Ongoing daily content & player growth", "done": false }
+      {
+        "label": "33 playable games & Skyward daily challenge live",
+        "done": true
+      },
+      {
+        "label": "Supabase cloud saves, wallets & daily leaderboards",
+        "done": true
+      },
+      {
+        "label": "StoreKit 2 & Google Play Billing verification",
+        "done": true
+      },
+      {
+        "label": "Public launch with real players",
+        "done": true
+      },
+      {
+        "label": "Ongoing daily content & player growth",
+        "done": false
+      }
     ],
     "links": {
       "privacy": "/privacy",
@@ -80,16 +122,19 @@
     "slug": "hatchy",
     "name": "Hatchy",
     "category": "Utilities",
-    "status": "Beta Testing",
-    "progress": 85,
-    "version": "1.0.1",
-    "platforms": ["Android", "iOS"],
+    "status": "Launching",
+    "progress": 100,
+    "version": "1.0.3",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
     "featured": false,
     "accent": "#F59E0B",
     "accent2": "#FB923C",
     "tagline": "Incubation and hatching companion for backyard breeders and homesteaders.",
     "summary": "Track incubation days, temperature and humidity targets, turning schedules, and hatch logs per clutch.",
-    "overview": "Hatchy keeps every incubator batch organized from set day to lockdown and hatch. Monitor target species schedules, log candling notes, catch temperature or humidity drift early, and track hatch rates over time.",
+    "overview": "Hatchy keeps every incubator batch organized from set day to lockdown and hatch. Monitor target species schedules, log candling notes, catch temperature or humidity drift early, and track hatch rates over time. The full core works offline on your device for free; an optional subscription adds an account, cloud sync/backup across devices and removes ads.",
     "features": [
       {
         "title": "Batch & Clutch Timers",
@@ -101,12 +146,24 @@
       }
     ],
     "milestones": [
-      { "label": "Core batch tracker & species presets", "done": true },
-      { "label": "Reminders & candling history", "done": true },
-      { "label": "iOS & Android beta verification", "done": false }
+      {
+        "label": "Offline-first core complete \u2014 full app works on-device, free",
+        "done": true
+      },
+      {
+        "label": "Optional account + cloud sync subscription (Standard/Supporter)",
+        "done": true
+      },
+      {
+        "label": "App Store & Google Play launch",
+        "done": false
+      }
     ],
     "links": {
+      "appStore": "https://apps.apple.com/app/id6813564945",
       "privacy": "/privacy",
+      "terms": "/terms",
+      "deleteAccount": "/delete-account",
       "support": "mailto:bakingsodastudios@gmail.com?subject=Hatchy%20Support"
     }
   },
@@ -114,16 +171,19 @@
     "slug": "carflip",
     "name": "CarFlip",
     "category": "Utilities",
-    "status": "Closed Testing",
-    "progress": 85,
-    "version": "1.0.9",
-    "platforms": ["Android"],
+    "status": "Launching",
+    "progress": 100,
+    "version": "1.0.11",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
     "featured": false,
     "accent": "#EF4444",
     "accent2": "#F97316",
     "tagline": "Vehicle flip, repair cost, and profit margin ledger.",
     "summary": "Track purchase prices, parts, workshop expenses, and real net profit across every vehicle project.",
-    "overview": "CarFlip replaces messy spreadsheets for mechanics and car flippers. Keep itemized parts receipts, registration and transport fees, repair logs, and sale outcomes organized per VIN or project so you always know your true margin.",
+    "overview": "CarFlip replaces messy spreadsheets for mechanics and car flippers. Keep itemized parts receipts, registration and transport fees, repair logs, and sale outcomes organized per VIN or project so you always know your true margin. The full core works offline on your device for free; an optional subscription adds an account, cloud sync/backup across devices and removes ads.",
     "features": [
       {
         "title": "Project Cost Breakdown",
@@ -135,12 +195,24 @@
       }
     ],
     "milestones": [
-      { "label": "Vehicle ledger, receipts & profit metrics", "done": true },
-      { "label": "Closed testing track rollout", "done": true },
-      { "label": "Public Play Store release", "done": false }
+      {
+        "label": "Offline-first core complete \u2014 full app works on-device, free",
+        "done": true
+      },
+      {
+        "label": "Optional account + cloud sync subscription (Standard/Supporter)",
+        "done": true
+      },
+      {
+        "label": "App Store & Google Play launch",
+        "done": false
+      }
     ],
     "links": {
+      "appStore": "https://apps.apple.com/app/id6815463399",
       "privacy": "/privacy",
+      "terms": "/terms",
+      "deleteAccount": "/delete-account",
       "support": "mailto:bakingsodastudios@gmail.com?subject=CarFlip%20Support"
     }
   },
@@ -151,7 +223,10 @@
     "status": "In Testing",
     "progress": 70,
     "version": "1.0.0",
-    "platforms": ["Android", "iOS"],
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
     "featured": false,
     "accent": "#06B6D4",
     "accent2": "#38BDF8",
@@ -169,9 +244,18 @@
       }
     ],
     "milestones": [
-      { "label": "Real-time telemetry engine & session graphs", "done": true },
-      { "label": "Adapter comparison benchmarks", "done": true },
-      { "label": "Store readiness & device testing", "done": false }
+      {
+        "label": "Real-time telemetry engine & session graphs",
+        "done": true
+      },
+      {
+        "label": "Adapter comparison benchmarks",
+        "done": true
+      },
+      {
+        "label": "Store readiness & device testing",
+        "done": false
+      }
     ],
     "links": {
       "privacy": "/privacy",
@@ -185,7 +269,9 @@
     "status": "In Testing",
     "progress": 85,
     "version": "1.0.0",
-    "platforms": ["Android"],
+    "platforms": [
+      "Android"
+    ],
     "featured": false,
     "accent": "#EAB308",
     "accent2": "#0EA5E9",
@@ -203,9 +289,18 @@
       }
     ],
     "milestones": [
-      { "label": "Compliance checklist workflow", "done": true },
-      { "label": "Automated PDF report generation", "done": true },
-      { "label": "Field testing & Play Store release prep", "done": false }
+      {
+        "label": "Compliance checklist workflow",
+        "done": true
+      },
+      {
+        "label": "Automated PDF report generation",
+        "done": true
+      },
+      {
+        "label": "Field testing & Play Store release prep",
+        "done": false
+      }
     ],
     "links": {
       "privacy": "/privacy",
@@ -219,7 +314,9 @@
     "status": "In Testing",
     "progress": 70,
     "version": "1.0.0",
-    "platforms": ["Android"],
+    "platforms": [
+      "Android"
+    ],
     "featured": false,
     "accent": "#8B5CF6",
     "accent2": "#2DD4BF",
@@ -237,9 +334,18 @@
       }
     ],
     "milestones": [
-      { "label": "Core sorting engine & level progression", "done": true },
-      { "label": "Fluid animations & sound polish", "done": true },
-      { "label": "Closed testing rollout", "done": false }
+      {
+        "label": "Core sorting engine & level progression",
+        "done": true
+      },
+      {
+        "label": "Fluid animations & sound polish",
+        "done": true
+      },
+      {
+        "label": "Closed testing rollout",
+        "done": false
+      }
     ],
     "links": {
       "privacy": "/privacy",
@@ -250,16 +356,19 @@
     "slug": "managemyproperty",
     "name": "ManageMyProperty",
     "category": "Utilities",
-    "status": "In Testing",
-    "progress": 80,
-    "version": "0.1.0",
-    "platforms": ["Android"],
+    "status": "Launching",
+    "progress": 100,
+    "version": "1.0.2",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
     "featured": false,
     "accent": "#10B981",
     "accent2": "#14B8A6",
     "tagline": "Local-first rental property, lease, and maintenance expense tracker.",
     "summary": "Organize properties, rent schedules, maintenance receipts, and annual expenses privately on your device.",
-    "overview": "ManageMyProperty gives independent landlords a private, local-first workspace to track rental properties, lease dates, maintenance tasks, and expense categories without mandatory cloud subscriptions.",
+    "overview": "ManageMyProperty gives independent landlords a private, local-first workspace to track rental properties, lease dates, maintenance tasks, and expense categories without mandatory cloud subscriptions. The full core works offline on your device for free; an optional subscription adds an account, cloud sync/backup across devices.",
     "features": [
       {
         "title": "Local-First Privacy",
@@ -271,12 +380,24 @@
       }
     ],
     "milestones": [
-      { "label": "Property & lease ledger foundation", "done": true },
-      { "label": "Expense categorization & reminders", "done": false },
-      { "label": "Closed beta testing", "done": false }
+      {
+        "label": "Offline-first core complete \u2014 full app works on-device, free",
+        "done": true
+      },
+      {
+        "label": "Optional account + cloud sync subscription (Standard/Supporter)",
+        "done": true
+      },
+      {
+        "label": "App Store & Google Play launch",
+        "done": false
+      }
     ],
     "links": {
+      "appStore": "https://apps.apple.com/app/id6848884903",
       "privacy": "/privacy",
+      "terms": "/terms",
+      "deleteAccount": "/delete-account",
       "support": "mailto:bakingsodastudios@gmail.com?subject=ManageMyProperty%20Support"
     }
   }

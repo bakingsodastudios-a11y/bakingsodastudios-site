@@ -63,6 +63,7 @@ export function renderLayout({
         ${navItem("/apps/gamehub", "GameHub", "gamehub")}
         ${navItem("/#roadmap", "Progress", "roadmap")}
         ${navItem("/privacy", "Privacy", "privacy")}
+        ${navItem("/terms", "Terms", "terms")}
         ${navItem("/delete-account", "Delete Account", "delete")}
       </nav>
     </div>
@@ -78,6 +79,7 @@ export function renderLayout({
         <a href="https://github.com/bakingsodastudios-a11y" target="_blank" rel="noopener">GitHub</a>
         <a href="https://ko-fi.com/bakingsodastudios" target="_blank" rel="noopener">Ko-fi</a>
         <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
         <a href="/delete-account">Account Deletion</a>
       </div>
     </div>
