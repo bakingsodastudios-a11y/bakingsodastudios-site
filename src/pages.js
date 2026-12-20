@@ -713,7 +713,7 @@ export function renderTermsPage() {
               <li><strong>Trials and offers:</strong> if a free trial or promotional offer is shown, its terms are stated before purchase; unless cancelled, it converts to a paid subscription at the stated price. Promotional codes are single-use, non-transferable, and may be withdrawn if abused.</li>
               <li><strong>Refunds:</strong> purchases are handled by Apple or Google under their refund policies. Nothing in these terms limits your rights under the Australian Consumer Law or other applicable consumer law, including rights to a remedy for a major failure.</li>
               <li><strong>GameHub virtual items:</strong> coins and other virtual items have no cash value, cannot be redeemed or transferred outside the game, and may be adjusted to fix errors or abuse.</li>
-              <li><strong>Lapsed subscriptions:</strong> if a subscription ends, cloud sync stops and advertising may return in Hatchy/CarFlip, but your local records remain on your device and the offline core keeps working.</li>
+              <li><strong>Lapsed subscriptions:</strong> if a subscription ends, cloud sync stops and advertising may return in Hatchy/CarFlip/ManageMyProperty, but your local records remain on your device and the offline core keeps working.</li>
             </ul>
           </section>
 
