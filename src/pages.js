@@ -461,7 +461,7 @@ export function renderPrivacyPage() {
             </p>
             <p style="margin-bottom:0">
               If you never create an account, the only information that leaves your device is the advertising
-              and diagnostics data described in sections 6 and 7 (Hatchy and CarFlip free tier; GameHub), plus
+              and diagnostics data described in sections 6 and 7 (Hatchy, CarFlip and ManageMyProperty free tier; GameHub), plus
               anything you choose to send us, such as a support email.
             </p>
           </section>
@@ -470,7 +470,7 @@ export function renderPrivacyPage() {
             <h2>2. Accounts and Cloud Sync (Optional, Subscription)</h2>
             <p>
               An optional account plus an active subscription adds cloud sync and backup across your devices
-              (and, in Hatchy and CarFlip, removes advertising). Each app has its own separate account and
+              (and removes advertising in Hatchy, CarFlip and ManageMyProperty). Each app has its own separate account and
               data separation: an account in one app does not give access to your data in another.
             </p>
             <ul class="step-list">
@@ -533,15 +533,15 @@ export function renderPrivacyPage() {
           <section class="info-card">
             <h2>6. Advertising</h2>
             <p>
-              The free tier of Hatchy and CarFlip, GameHub and Casino Mates show advertising provided by Google AdMob
-              (GameHub may also use Unity Ads). ManageMyProperty shows no advertising. Ad providers may
+              The free tier of Hatchy, CarFlip and ManageMyProperty, GameHub and Casino Mates show advertising provided by Google AdMob
+              (GameHub may also use Unity Ads). Ad providers may
               collect device advertising identifiers, IP address (used for approximate region), and ad
               interaction data to serve, cap and measure ads, under their own privacy policies.
             </p>
             <p style="margin-bottom:0">
               Where required, we ask for consent first: Google's User Messaging Platform (UMP) consent in
               regions that require it, and Apple's App Tracking Transparency prompt on iOS before any
-              tracking for personalised ads. Subscribers to Hatchy or CarFlip see no ads. Casino Mates advertising is directed at adults only, and we do not knowingly serve gambling advertising inside Casino Mates. You can change ad
+              tracking for personalised ads. Subscribers to Hatchy, CarFlip or ManageMyProperty see no ads. Casino Mates advertising is directed at adults only, and we do not knowingly serve gambling advertising inside Casino Mates. You can change ad
               consent in the app's settings and in your device settings.
             </p>
           </section>
