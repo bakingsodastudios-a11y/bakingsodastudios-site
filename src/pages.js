@@ -707,7 +707,7 @@ export function renderTermsPage() {
           <section class="info-card">
             <h2>4. Subscriptions and Purchases</h2>
             <ul class="step-list">
-              <li><strong>What subscriptions add:</strong> for Hatchy, CarFlip and ManageMyProperty, an account with cloud sync/backup across devices and, in Hatchy and CarFlip, removal of advertising. The offline core remains free without a subscription. Supporter tiers add cosmetic/supporter features as described in-app.</li>
+              <li><strong>What subscriptions add:</strong> for Hatchy, CarFlip and ManageMyProperty, an account with cloud sync/backup across devices and removal of advertising. The offline core remains free without a subscription. Supporter tiers add cosmetic/supporter features as described in-app.</li>
               <li><strong>Prices:</strong> shown in the app before purchase, in your store currency. In Australia, Standard is A$3.99/month or A$29.99/year and Supporter is A$5.99/month or A$49.99/year. Prices may change; changes apply from the next renewal after notice through the store.</li>
               <li><strong>Billing and auto-renewal:</strong> subscriptions are billed by Apple or Google to your store account and renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store or Google Play subscription settings. Deleting your app account does not cancel a store subscription.</li>
               <li><strong>Trials and offers:</strong> if a free trial or promotional offer is shown, its terms are stated before purchase; unless cancelled, it converts to a paid subscription at the stated price. Promotional codes are single-use, non-transferable, and may be withdrawn if abused.</li>
