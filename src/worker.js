@@ -130,6 +130,15 @@ export default {
     const rawPath = url.pathname;
     const path = rawPath.length > 1 && rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
 
+    if (path === "/google96872395b030d8e0.html") {
+      return textResponse(
+        "google-site-verification: google96872395b030d8e0.html\n",
+        "text/html; charset=utf-8",
+        "public, max-age=3600",
+        method,
+      );
+    }
+
     if (path === "/styles.css") {
       return textResponse(STYLES_CSS, "text/css; charset=utf-8", "public, max-age=3600", method);
     }

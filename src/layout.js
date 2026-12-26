@@ -37,6 +37,7 @@ export function renderLayout({
   <title>${safeTitle}</title>
   <meta name="description" content="${safeDesc}">
   <meta name="theme-color" content="#071120">
+  <meta name="google-site-verification" content="6WbtIyEydCVF0tItdMzHeYxeo_fsgdPD6qUazEGsRnM">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${STUDIO_NAME}">
   <meta property="og:title" content="${safeTitle}">
